@@ -1,1 +1,13 @@
-<table [innerHTML]="table"></table>
+<table border="" style="border-collapse: collapse;">
+    <thead>
+        <tr>      
+            <th></th>     
+            <th *ngFor="let item of times ">{{item.start_time+" - "+item.end_time}}</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let item of days ">
+            <td>{{daysOfWeek[item]}}</td>
+        </tr>
+    </tbody>
+  </table>
