@@ -9,7 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class AdminTimetableComponent implements OnInit{
   daysOfWeek : String[] = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  table = "";
+  data :any[] = [];
   times : any[] = [];
   days :number[] = [];
   constructor(private route:ActivatedRoute, private timetable:TimetableService){}
@@ -40,11 +40,45 @@ export class AdminTimetableComponent implements OnInit{
           }else
             this.times.push(o);
         }
-        if(!this.days.includes(data[i].day))
+        if(!this.days.includes(data[i].day)){
           this.days.push(data[i].day);
+          this.data[data[i].day] = [];
+        }
       }
-      this.table += "<thead><tr><th>10</th></tr>";
-      this.table += "</thead>";
+      this.days.sort();
+      data.sort(this.compare);
+      for(let i in data){
+        let j = this.times.findIndex(item=>{return item.start_time == data[i].start_time });
+        data[i].colspan = 1;
+        while (data[i].end_time != this.times[j].end_time) {
+          data[i].colspan += 1;
+          j += 1;
+        }
+        this.data[data[i].day].push(data[i]);
+      }
+      let j = this.times.length;
+      for(let daySessions of this.data){
+        let j2 = daySessions.length;
+        let k = 0;
+        let i = 0;
+        while(i<j && k<j2){
+          if(this.times[i].start_time == daySessions[k].start_time){
+            i += daySessions[k].colspan;
+            k++;
+          }else{
+            let v ={"colspan":0,"start_time":this.times[i].start_time,"end_time":this.times[i].end_time};
+            while (this.times[i].start_time != daySessions[k].start_time && i<j) {
+              v.colspan += 1;
+              v.end_time = this.times[i].end_time;
+              i++;
+            }
+            daySessions.push(v);
+          }
+          if(daySessions.length==k)
+            break;
+        }
+        daySessions.sort(this.compare2);
+      }
       console.log(this.times);
       console.log(this.days);
       console.log(data);

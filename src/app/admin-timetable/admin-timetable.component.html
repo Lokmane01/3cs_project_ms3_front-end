@@ -1,13 +1,23 @@
-<table border="" style="border-collapse: collapse;">
+<table border="1" style="border-collapse: collapse;" *ngIf="data.length>0">
     <thead>
         <tr>      
             <th></th>     
-            <th *ngFor="let item of times ">{{item.start_time+" - "+item.end_time}}</th>
+            <th *ngFor="let item of times ">
+                {{item.start_time+" - "+item.end_time}}
+            </th>
         </tr>
     </thead>
     <tbody>
         <tr *ngFor="let item of days ">
             <td>{{daysOfWeek[item]}}</td>
+            <ng-container *ngFor="let session of data[item]">
+                <td *ngIf="session.name; else e" [colSpan]="session.colspan">
+                    {{session.type+" "+session.name}}
+                </td>
+                <ng-template #e>
+                    <td [colSpan]="session.colspan"></td>
+                </ng-template>
+            </ng-container>
         </tr>
     </tbody>
   </table>
