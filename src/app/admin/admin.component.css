@@ -1,0 +1,66 @@
+/*header*/
+header{
+    height: 60px;
+    top: 0;
+    left: 240px;
+    right: 0;
+    justify-content: space-between;
+    border-bottom: #4B5563 1px solid;
+    background-color: white;
+}
+header h2{
+    line-height: 60px;
+    font-size: 1.6em;
+}
+header div >*{
+    display: inline-block;
+}
+header div img{
+    width: 36px;
+    height: 36px;
+    border-radius: 36px;
+    border: #eee 2px solid;
+    background-size: cover;
+}
+header div p{
+    line-height: 60px;
+    font-weight: 500;
+    color: #4B5563;
+}
+/*aside*/
+.navs{
+    overflow-y: scroll;
+    height: 100%;
+    padding-bottom: 100px;
+}
+.navs::-webkit-scrollbar {
+    width: 4px;
+    background-color: #F5F5F5;
+}
+.navs::-webkit-scrollbar-thumb {
+    background-color: lightblue;
+}
+
+aside>*:not(:last-child){
+    border-bottom: #4B5563 1px solid;
+}
+.navs>*:not(:last-child){
+    border-bottom: #4B5563 1px solid;
+}
+aside nav li{
+    cursor: pointer;
+    transition-duration: 0.3s;
+}
+aside nav li:hover{
+    background-color: white;
+    color: black!important;
+}
+aside nav li span{
+    color: #4B5563;
+    font-size: 1.2em;
+}
+/*main*/
+main{
+    margin-left: 240px;
+    margin-top: 60px;
+}

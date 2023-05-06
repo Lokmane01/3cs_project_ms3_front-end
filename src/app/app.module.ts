@@ -4,19 +4,19 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { AdminTimetableComponent } from './admin-timetable/admin-timetable.component';
-import { StudentTimetableComponent } from './student-timetable/student-timetable.component';
+import { TimetableModule } from './timetable/timetable.module';
+import { AdminComponent } from './admin/admin.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    AdminTimetableComponent,
-    StudentTimetableComponent
+    AdminComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HttpClientModule
+    HttpClientModule,
+    TimetableModule
   ],
   providers: [],
   bootstrap: [AppComponent]

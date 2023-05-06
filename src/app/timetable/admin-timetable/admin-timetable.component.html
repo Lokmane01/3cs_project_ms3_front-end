@@ -1,4 +1,18 @@
-<table border="1" style="border-collapse: collapse;" *ngIf="data.length>0">
+<div class="select d-flex">
+    <label>Niveau</label>
+    <select>
+        <option value="-1" selected></option>
+        <option value="1">n 01</option>
+        <option value="2">n 02</option>
+    </select>
+    <label>Group</label>
+    <select>
+        <option value="-1" selected></option>
+        <option value="1">group 01</option>
+        <option value="2">group 02</option>
+    </select>
+</div>
+<table class="table table-bordered mt-4" style="border-collapse: collapse;" *ngIf="data.length>0">
     <thead>
         <tr>      
             <th></th>     
@@ -7,7 +21,7 @@
             </th>
         </tr>
     </thead>
-    <tbody>
+    <tbody class="border-top-0">
         <tr *ngFor="let item of days ">
             <td>{{daysOfWeek[item]}}</td>
             <ng-container *ngFor="let session of data[item]">

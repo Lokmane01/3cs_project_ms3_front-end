@@ -78,6 +78,10 @@ export class AdminTimetableComponent implements OnInit{
             break;
         }
         daySessions.sort(this.compare2);
+        if(daySessions[daySessions.length-1].end_time!=this.times[this.times.length-1].end_time){
+          let j = this.times.findIndex(item=>{return item.end_time == daySessions[daySessions.length-1].end_time })
+          daySessions.push({"colspan":this.times.length-j-1});
+        }
       }
       console.log(this.times);
       console.log(this.days);

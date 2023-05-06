@@ -1,0 +1,49 @@
+<header class="position-fixed d-flex flex-row px-3">
+    <h2>Dashboard</h2>
+    <div>
+        <img src="/assets/img/user.jpg" class="mx-3"/>
+        <p>User Name</p>
+    </div>
+</header>
+<aside class="position-fixed top-0 left-0 bottom-0 bg-light" style="width: 240px;height: 100vh;">
+    <section class="py-2 mx-2">
+        <h1 class="text-center">Website</h1>
+    </section>
+    <div class="navs my-2">
+        <nav class="d-flex flex-column mx-2">
+            <ul class="nav nav-pills flex-column mb-auto py-3">
+                <li class="nav-item">
+                    <span class="nav-link">Students</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Parents</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Teachers</span>
+                </li>
+            </ul>
+        </nav>
+        <nav class="d-flex flex-column mx-2">
+            <ul class="nav nav-pills flex-column mb-auto py-3">
+                <li class="nav-item">
+                    <span class="nav-link">Niveaux</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Annees</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Groups</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Cours</span>
+                </li>
+                <li class="nav-item">
+                    <span class="nav-link">Timetables</span>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</aside>
+<main class="py-5 px-4">
+    <router-outlet></router-outlet>
+</main>
