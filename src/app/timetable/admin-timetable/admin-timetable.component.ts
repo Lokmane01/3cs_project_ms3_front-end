@@ -1,6 +1,6 @@
-import { Component, OnInit  } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit  } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin-timetable',
@@ -12,12 +12,38 @@ export class AdminTimetableComponent implements OnInit{
   data :any[] = [];
   times : any[] = [];
   days :number[] = [];
-  constructor(private route:ActivatedRoute, private timetable:TimetableService){}
+  id :number = -1;
+  showModal:boolean = false;
+  constructor(private route:ActivatedRoute, private router:Router,private changeDetection: ChangeDetectorRef, private timetable:TimetableService){}
   ngOnInit() {
-    this.get();
+    this.id = this.route.snapshot.params['id'];
+    this.get(this.id);
   }
-  get() {
-    this.timetable.getTimetableByGroup(this.route.snapshot.params['id']).subscribe((data:any)=>{
+  public nav(event:any){
+    this.id = event.target.value;
+    if(this.id!=-1){
+      this.router.navigate(['admin','timetable',this.id]);
+      this.get(this.id);
+    }else{
+      this.router.navigate(['admin','timetable',this.id]);
+      this.data = [];
+      this.changeDetection.detectChanges();
+    }
+  }
+  show(){
+    this.showModal = true
+  }
+  hide(){
+    this.showModal = false
+  }
+  add(){
+
+  }
+  get(id:number) {
+    this.data = [];
+    this.times = [];
+    this.days = [];
+    this.timetable.getTimetableByGroup(id).subscribe((data:any)=>{
       //const mapped = Object.keys(obj).map(key => ({type: key, value: obj[key]}));
       data.sort(this.compare2);
       //this.times = [];
@@ -83,9 +109,7 @@ export class AdminTimetableComponent implements OnInit{
           daySessions.push({"colspan":this.times.length-j-1});
         }
       }
-      console.log(this.times);
-      console.log(this.days);
-      console.log(data);
+      this.changeDetection.detectChanges();
     })
   }
   compare( a:any, b:any ): Number {

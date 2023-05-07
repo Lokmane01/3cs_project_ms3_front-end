@@ -28,6 +28,13 @@ header div p{
     color: #4B5563;
 }
 /*aside*/
+aside{
+    width: 240px;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}
 .navs{
     overflow-y: scroll;
     height: 100%;

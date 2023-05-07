@@ -5,8 +5,8 @@
         <p>User Name</p>
     </div>
 </header>
-<aside class="position-fixed top-0 left-0 bottom-0 bg-light" style="width: 240px;height: 100vh;">
-    <section class="py-2 mx-2">
+<aside class="position-fixed bg-light">
+    <section class="py-2 mx-2" routerLink="/admin">
         <h1 class="text-center">Website</h1>
     </section>
     <div class="navs my-2">
@@ -37,13 +37,13 @@
                 <li class="nav-item">
                     <span class="nav-link">Cours</span>
                 </li>
-                <li class="nav-item">
+                <li class="nav-item" routerLink="timetable">
                     <span class="nav-link">Timetables</span>
                 </li>
             </ul>
         </nav>
     </div>
 </aside>
-<main class="py-5 px-4">
+<main class="p-4">
     <router-outlet></router-outlet>
 </main>

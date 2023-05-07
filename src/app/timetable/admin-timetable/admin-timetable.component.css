@@ -2,6 +2,14 @@ th,td{
     padding: 16px;
     text-align: center;
 }
-label{
-    margin: 0 16px;
+.modal-body input,.modal-body select{
+    display: inline-block;
+    width: 67%;
+}
+.modal-body label{
+    width: 33%;
+}
+.time input{
+    display: inline-block;
+    width: 48px;
 }

@@ -13,6 +13,13 @@ const routes: Routes = [
     canActivate:[AuthGuard],
     children: [
       {
+        title:'Admin timetable',
+        path:'timetable',
+        pathMatch:'full',
+        component:AdminTimetableComponent
+      },
+      {
+        title:'Admin timetable',
         path:'timetable/:id',
         component:AdminTimetableComponent
       }
