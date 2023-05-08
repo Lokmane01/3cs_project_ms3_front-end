@@ -17,4 +17,10 @@ export class TimetableService {
   addSession(session:ISession){
     return this.http.post('http://localhost:3000/timetable/',session,{responseType:'json'});
   }
+  editSession(id:string,session:ISession){
+    return this.http.put('http://localhost:3000/timetable/'+id,session,{responseType:'json'});
+  }
+  deleteSession(id:string){
+    return this.http.delete('http://localhost:3000/timetable/'+id,{responseType:'json'});
+  }
 }

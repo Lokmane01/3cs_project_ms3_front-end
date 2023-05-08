@@ -1,7 +1,3 @@
-th,td{
-    padding: 16px;
-    text-align: center;
-}
 .modal-body input,.modal-body select{
     display: inline-block;
     width: 67%;
@@ -12,4 +8,22 @@ th,td{
 .time input{
     display: inline-block;
     width: 48px;
+}
+
+/*table*/
+th,td{
+    padding: 16px;
+    text-align: center;
+}
+.sessionControl{
+    position: absolute;
+    top: 0;
+    right: 0;
+    visibility: hidden;
+}
+.sessionControl span{
+    cursor: pointer;
+}
+td:hover .sessionControl{
+    visibility: visible;
 }
