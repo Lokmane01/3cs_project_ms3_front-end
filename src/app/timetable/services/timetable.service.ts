@@ -14,4 +14,7 @@ export class TimetableService {
     return this.http.get('http://localhost:3000/timetable/bygroup/'+id,{responseType:'json'});
 
   }
+  addSession(session:ISession){
+    return this.http.post('http://localhost:3000/timetable/',session,{responseType:'json'});
+  }
 }

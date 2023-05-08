@@ -1,6 +1,8 @@
-import { ChangeDetectorRef, Component, OnInit  } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import {NgForm} from '@angular/forms';
+import { Session } from '../session.model';
 
 @Component({
   selector: 'app-admin-timetable',
@@ -13,19 +15,22 @@ export class AdminTimetableComponent implements OnInit{
   times : any[] = [];
   days :number[] = [];
   id :number = -1;
+
+  @ViewChild('sessionForm') sessionForm!: NgForm;
   showModal:boolean = false;
-  constructor(private route:ActivatedRoute, private router:Router,private changeDetection: ChangeDetectorRef, private timetable:TimetableService){}
+  constructor(private route:ActivatedRoute, private router:Router,private changeDetection: ChangeDetectorRef, private timetableService:TimetableService){}
   ngOnInit() {
     this.id = this.route.snapshot.params['id'];
-    this.get(this.id);
+    if(this.id>0)
+      this.get(this.id);
   }
   public nav(event:any){
     this.id = event.target.value;
-    if(this.id!=-1){
+    if(this.id>0){
       this.router.navigate(['admin','timetable',this.id]);
       this.get(this.id);
     }else{
-      this.router.navigate(['admin','timetable',this.id]);
+      this.router.navigate(['admin','timetable']);
       this.data = [];
       this.changeDetection.detectChanges();
     }
@@ -37,13 +42,28 @@ export class AdminTimetableComponent implements OnInit{
     this.showModal = false
   }
   add(){
-
+    let s = new Session();
+    s.group_id = this.id.toString();
+    s.course_id = this.sessionForm.controls['course_id'].value;
+    s.teacher_id = this.sessionForm.controls['teacher_id'].value;
+    s.day = this.sessionForm.controls['day'].value;
+    s.type = this.sessionForm.controls['type'].value;
+    s.start_time = this.sessionForm.controls['timeStartH'].value+':'+this.sessionForm.controls['timeStartM'].value;
+    s.end_time = this.sessionForm.controls['timeEndH'].value+':'+this.sessionForm.controls['timeEndM'].value;
+    
+    this.timetableService.addSession(s).subscribe((err)=>{
+      this.hide()
+      this.sessionForm.reset()
+      this.get(this.id)
+      console.log(err)
+    })
   }
   get(id:number) {
+    console.log('get')
     this.data = [];
     this.times = [];
     this.days = [];
-    this.timetable.getTimetableByGroup(id).subscribe((data:any)=>{
+    this.timetableService.getTimetableByGroup(id).subscribe((data:any)=>{
       //const mapped = Object.keys(obj).map(key => ({type: key, value: obj[key]}));
       data.sort(this.compare2);
       //this.times = [];
@@ -83,7 +103,8 @@ export class AdminTimetableComponent implements OnInit{
         this.data[data[i].day].push(data[i]);
       }
       let j = this.times.length;
-      for(let daySessions of this.data){
+      for(let a in this.data){
+        let daySessions = this.data[a];
         let j2 = daySessions.length;
         let k = 0;
         let i = 0;

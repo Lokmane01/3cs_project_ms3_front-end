@@ -2,12 +2,12 @@
     <div>
         <label>Group: </label>
         <select (change)="nav($event)">
-            <option value="" [selected]="id==-1"></option>
+            <option value=""></option>
             <option value="1" [selected]="id==1">group 01</option>
             <option value="2" [selected]="id==2">group 02</option>
         </select>
     </div>
-    <button class="btn btn-primary mt-4"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()">Add session</button>
+    <button class="btn btn-primary mt-4"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="id>0">Add session</button>
     <table class="table table-bordered mt-4" style="border-collapse: collapse;" *ngIf="data.length>0">
         <thead>
             <tr>      
@@ -21,7 +21,7 @@
             <tr *ngFor="let item of days ">
                 <td>{{daysOfWeek[item]}}</td>
                 <ng-container *ngFor="let session of data[item]">
-                    <td *ngIf="session.name; else e" [colSpan]="session.colspan">
+                    <td *ngIf="session.group_id else e" [colSpan]="session.colspan">
                         {{session.type+" "+session.name}}
                     </td>
                     <ng-template #e>
@@ -35,7 +35,7 @@
 
 <!-- Modal -->
 <div class="modal-backdrop fade" [ngClass]="{'show':showModal,'d-none':!showModal}"></div>
-<div class="modal fade" [ngClass]="{'show':showModal,'d-block':showModal}" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<div class="modal fade" [ngClass]="{'d-block':showModal,'show':showModal}">
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -45,41 +45,59 @@
           </button>
         </div>
         <div class="modal-body">
-            <form>
+            <form #sessionForm="ngForm">
                 <div class="form-group">
-                    <label>Session name</label>
-                    <input type="text" class="form-control" placeholder="Enter session name">
+                    <label>Course</label>
+                    <select name="course_id"  #course_id="ngModel" ngModel required>
+                        <option value=""></option>
+                        <option value="1">BDD</option>
+                        <option value="2">Web</option>
+                        <option value="3">Analyse</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>Session type</label>
-                    <input type="text" class="form-control" placeholder="Enter session type">
+                    <input type="text" class="form-control" name="type"  #type="ngModel" ngModel required placeholder="Enter session type">
+                </div>
+                <div class="form-group">
+                    <label>Day</label>
+                    <select name="day"  #day="ngModel" ngModel required>
+                        <option value=""></option>
+                        <option value="0">Sunday</option>
+                        <option value="1">Monday</option>
+                        <option value="2">Tuesday</option>
+                        <option value="3">Wednesday</option>
+                        <option value="4">Thursday</option>
+                        <option value="5">Friday</option>
+                        <option value="6">Saturday</option>
+                    </select>
                 </div>
                 <div class="form-group time">
                     <label>Start time</label>
-                    <input type="text" class="form-control" placeholder="12">
+                    <input type="text" class="form-control" placeholder="12" name="timeStartH"  #timeStartH="ngModel" ngModel required pattern="2[0-3]|[0-1][\d]" [maxLength]="2">
                     <span class="px-2">:</span>
-                    <input type="text" class="form-control" placeholder="00">
+                    <input type="text" class="form-control" placeholder="00" name="timeStartM"  #timeStartM="ngModel" ngModel required pattern="[0-5][\d]" [maxLength]="2">
                 </div>
                 <div class="form-group time">
                     <label>End time</label>
-                    <input type="text" class="form-control" placeholder="12">
+                    <input type="text" class="form-control" placeholder="12" name="timeEndH"  #timeEndtH="ngModel" ngModel required pattern="2[0-3]|[0-1][\d]" [maxLength]="2">
                     <span class="px-2">:</span>
-                    <input type="text" class="form-control" placeholder="00">
+                    <input type="text" class="form-control" placeholder="00"  name="timeEndM" #timeEndtM="ngModel" ngModel required pattern="[0-5][\d]" [maxLength]="2">
                 </div>
                 <div class="form-group">
                     <label>Teacher</label>
-                    <select>
+                    <select name="teacher_id"  #teacher_id="ngModel" ngModel required>
                         <option value=""></option>
-                        <option value="">Teacher 1</option>
-                        <option value="">Teacher 2</option>
-                        <option value="">Teacher 3</option>
+                        <option value="1">Teacher 1</option>
+                        <option value="2">Teacher 2</option>
+                        <option value="3">Teacher 3</option>
                     </select>
                 </div>
-              </form>
+            </form>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="hide()">Close</button>
-          <button type="button" class="btn btn-primary">Add</button>
+          <button type="button" class="btn btn-primary" [disabled]="sessionForm.invalid" (click)="add()">Add</button>
         </div>
       </div>
     </div>
