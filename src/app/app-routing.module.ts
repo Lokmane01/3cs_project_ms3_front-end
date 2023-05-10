@@ -6,17 +6,34 @@ import { AdminComponent } from './admin/admin.component';
 import { AuthGuard } from './auth.guard';
 import { TeacherComponent } from './teacher/teacher.component';
 import { StudentComponent } from './student/student.component';
+import { TeacherTimetableComponent } from './timetable/teacher-timetable/teacher-timetable.component';
 
 const routes: Routes = [
   {
-    path:"teacher",
-    title:"teacher",
-    component:TeacherComponent
-  },
-  {
     path:"student",
     title:"student",
-    component:StudentComponent
+    component:StudentComponent,
+    children: [
+      {
+        title:'Student timetable',
+        path:'timetable',
+        pathMatch:'full',
+        component:StudentTimetableComponent
+      }
+    ]
+  },
+  {
+    path:"teacher",
+    title:"teacher",
+    component:TeacherComponent,
+    children: [
+      {
+        title:'teacher timetable',
+        path:'timetable',
+        pathMatch:'full',
+        component:TeacherTimetableComponent
+      }
+    ]
   },
   {
     path:'admin',

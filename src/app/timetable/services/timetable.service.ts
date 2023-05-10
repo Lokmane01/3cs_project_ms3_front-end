@@ -14,6 +14,10 @@ export class TimetableService {
     return this.http.get('http://localhost:3000/timetable/bygroup/'+id,{responseType:'json'});
 
   }
+  getTimetableByTeacher(id:number){
+    return this.http.get('http://localhost:3000/timetable/byteacher/'+id,{responseType:'json'});
+
+  }
   addSession(session:ISession){
     return this.http.post('http://localhost:3000/timetable/',session,{responseType:'json'});
   }
@@ -38,11 +42,15 @@ export class TimetableService {
               times.splice(times.length - 1, 1);
               if (o.start_time > lastItem.start_time)
                 times.push({ "start_time": lastItem.start_time, "end_time": o.start_time });
-              times.push({ "start_time": o.start_time, "end_time": lastItem.end_time });
-              if (o.end_time > lastItem.end_time)
+              if (o.end_time > lastItem.end_time){
+                times.push({ "start_time": o.start_time, "end_time": lastItem.end_time });
                 times.push({ "start_time": lastItem.end_time, "end_time": o.end_time });
-              else if (o.end_time < lastItem.end_time)
-                times.push({ "start_time": o.end_time, "end_time": lastItem.end_time });
+              }
+              else{
+                times.push({ "start_time": o.start_time, "end_time": o.end_time });
+                if (o.end_time < lastItem.end_time)
+                  times.push({ "start_time": o.end_time, "end_time": lastItem.end_time });
+              }
             } else
               times.push(o);
         } else if (n == 0)
@@ -53,15 +61,23 @@ export class TimetableService {
         sessions[data[i].day] = [];
       }
     }
-      days.sort();
+    days.sort();console.log(times)
     data.sort(this.compare);
+    let currentDate = new Date();
     for (let i in data) {
+      if(
+        data[i].day == currentDate.getDay() && 
+        data[i].start_time <= currentDate.getHours()+":"+currentDate.getMinutes() && 
+        data[i].end_time >= currentDate.getHours()+":"+currentDate.getMinutes()
+        )
+        data[i].isCurrentSession = true;
       let j = times.findIndex(item => { return item.start_time == data[i].start_time });
       data[i].colspan = 1;
-      while (data[i].end_time != times[j].end_time) {
-        data[i].colspan += 1;
-        j += 1;
-      }
+      if(j!=-1)
+        while (j<times.length && data[i].end_time != times[j].end_time) {
+          data[i].colspan += 1;
+          j += 1;
+        }
       sessions[data[i].day].push(data[i]);
     }
     let j = times.length;

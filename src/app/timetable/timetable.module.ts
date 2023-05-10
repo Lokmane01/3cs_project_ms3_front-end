@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AdminTimetableComponent } from './admin-timetable/admin-timetable.component';
 import { StudentTimetableComponent } from './student-timetable/student-timetable.component';
 import { FormsModule } from '@angular/forms';
+import { TeacherTimetableComponent } from './teacher-timetable/teacher-timetable.component';
 
 
 
@@ -10,7 +11,8 @@ import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     AdminTimetableComponent,
-    StudentTimetableComponent
+    StudentTimetableComponent,
+    TeacherTimetableComponent
   ],
   imports: [
     CommonModule,
