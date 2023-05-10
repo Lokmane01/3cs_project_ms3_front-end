@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-teacher-timetable',
@@ -12,6 +13,11 @@ export class TeacherTimetableComponent {
   times: any[] = [];
   days: number[] = [];
   id:number = 2;
+  
+
+  @ViewChild('absenceForm') absenceForm!: NgForm;
+  showModal: boolean = false;
+
   constructor(private timetableService:TimetableService){}
   ngOnInit() {
     this.get(this.id);
@@ -26,5 +32,12 @@ export class TeacherTimetableComponent {
       this.days = All.days;
       this.times = All.times;
     })
+  }
+  Add(){}
+  show(id:string) {
+    this.showModal = true
+  }
+  hide() {
+    this.showModal = false
   }
 }
