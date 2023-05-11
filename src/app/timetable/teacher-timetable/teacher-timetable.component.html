@@ -39,24 +39,16 @@
             <div class="modal-body">
                 <form #absenceForm="ngForm">
                     <div class="form-group">
-                        <label>Student</label>
-                        <select name="students_id[]" #student_id="ngModel" ngModel required multiple>
-                            <option value=""></option>
-                            <option value="1">student 1</option>
-                            <option value="2">student 2</option>
-                            <option value="3">student 3</option>
-                            <option value="4">student 4</option>
-                            <option value="5">student 5</option>
-                            <option value="6">student 6</option>
-                            <option value="7">student 7</option>
-                            <option value="8">student 8</option>
-                            <option value="9">student 9</option>
-                            <option value="10">student 10</option>
-                        </select>
+                        <label>Date</label>
+                        <input type="date" name="date" #date="ngModel" (change)="selectDate()" ngModel required>
                     </div>
                     <div class="form-group">
-                        <label>Date</label>
-                        <input type="date" name="date" #date="ngModel" ngModel required>
+                        <label>Student</label>
+                        <select name="students_id" #student_id="ngModel" ngModel required multiple>
+                            <ng-container *ngFor="let student of students">
+                                <option *ngIf="!isAbsent(student)" value="{{student}}">student {{student}}</option>
+                            </ng-container>
+                        </select>
                     </div>
                 </form>
             </div>

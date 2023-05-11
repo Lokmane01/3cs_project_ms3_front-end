@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map } from 'rxjs/operators';
-import { ISession, Session } from '../session.model';
+import { ISession } from '../session.model';
 
 @Injectable({
   providedIn: 'root'
@@ -61,7 +61,7 @@ export class TimetableService {
         sessions[data[i].day] = [];
       }
     }
-    days.sort();console.log(times)
+    days.sort();
     data.sort(this.compare);
     let currentDate = new Date();
     for (let i in data) {

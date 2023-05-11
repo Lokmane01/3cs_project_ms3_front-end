@@ -7,6 +7,7 @@ import { AuthGuard } from './auth.guard';
 import { TeacherComponent } from './teacher/teacher.component';
 import { StudentComponent } from './student/student.component';
 import { TeacherTimetableComponent } from './timetable/teacher-timetable/teacher-timetable.component';
+import { StudentAbsenceComponent } from './timetable/student-absence/student-absence.component';
 
 const routes: Routes = [
   {
@@ -19,6 +20,12 @@ const routes: Routes = [
         path:'timetable',
         pathMatch:'full',
         component:StudentTimetableComponent
+      },
+      {
+        title:'Student absences',
+        path:'absences',
+        pathMatch:'full',
+        component:StudentAbsenceComponent
       }
     ]
   },

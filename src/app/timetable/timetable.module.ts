@@ -4,6 +4,7 @@ import { AdminTimetableComponent } from './admin-timetable/admin-timetable.compo
 import { StudentTimetableComponent } from './student-timetable/student-timetable.component';
 import { FormsModule } from '@angular/forms';
 import { TeacherTimetableComponent } from './teacher-timetable/teacher-timetable.component';
+import { StudentAbsenceComponent } from './student-absence/student-absence.component';
 
 
 
@@ -12,7 +13,8 @@ import { TeacherTimetableComponent } from './teacher-timetable/teacher-timetable
   declarations: [
     AdminTimetableComponent,
     StudentTimetableComponent,
-    TeacherTimetableComponent
+    TeacherTimetableComponent,
+    StudentAbsenceComponent
   ],
   imports: [
     CommonModule,

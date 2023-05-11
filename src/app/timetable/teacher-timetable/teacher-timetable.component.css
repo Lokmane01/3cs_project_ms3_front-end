@@ -7,9 +7,6 @@ th,td{
     cursor: pointer;
     transition: all 0.3s;
 }
-.session:hover{
-    background-color: #c5e1a5;
-}
 .currentSession{
     background-color: #c5e1a5;
 }
