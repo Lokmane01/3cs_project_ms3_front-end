@@ -2,7 +2,6 @@ import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
 import { AbsenceService } from '../services/absence.service';
 import { NgForm } from '@angular/forms';
-import {MatDatepickerModule} from '@angular/material/datepicker';
 import { Absence } from '../absence.model';
 import { ISession } from '../session.model';
 

@@ -3,6 +3,7 @@ export interface ISession{
     group_id: string,
     course_id: string,
     course_name?: string,
+    classroom_id:string,
     teacher_id: string,
     teacher_name?: string,
     type: string,
@@ -15,6 +16,7 @@ export class Session implements ISession{
     group_id!: string
     course_id!: string
     course_name?: string
+    classroom_id!:string
     teacher_id!: string
     teacher_name?: string
     type!: string

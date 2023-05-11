@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
+import { ClassroomService } from '../services/classroom.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
 import { Session } from '../session.model';
@@ -14,23 +15,28 @@ export class AdminTimetableComponent implements OnInit {
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];
+  classrooms:any = [];
   id: number = -1;
   sessionID!:string;
 
   @ViewChild('sessionForm') sessionForm!: NgForm;
   showModal: boolean = false;
   ModalAdd:boolean = true;
-  constructor(private route: ActivatedRoute, private router: Router, private changeDetection: ChangeDetectorRef, private timetableService: TimetableService) { }
+  constructor(private route: ActivatedRoute, private router: Router, private changeDetection: ChangeDetectorRef, private timetableService: TimetableService, private classroomService: ClassroomService) { }
   ngOnInit() {
     this.id = this.route.snapshot.params['id'];
     if (this.id > 0)
       this.get(this.id);
+    this.classroomService.getAll().subscribe((res)=>{
+      this.classrooms = res
+    })
   }
 
   edit(){
     let session = this.getFormData();
     this.timetableService.editSession(this.sessionID,session).subscribe((err)=>{
       this.hide()
+      console.log(err)
       this.sessionForm.reset()
       this.get(this.id)
     })
@@ -41,7 +47,7 @@ export class AdminTimetableComponent implements OnInit {
     })
   }
   save() {
-    let session =this.getFormData();
+    let session = this.getFormData();
     this.timetableService.addSession(session).subscribe((err) => {
       this.hide()
       this.get(this.id)
@@ -58,6 +64,14 @@ export class AdminTimetableComponent implements OnInit {
       this.times = All.times;
       this.changeDetection.detectChanges();
     })
+  }
+
+  getClassroomName(id:string):string{
+    let classroom = this.classrooms.find((item:any)=>{return item._id == id})
+    if(classroom)
+      return classroom.name
+    else 
+      return ""
   }
 
   
@@ -88,6 +102,7 @@ export class AdminTimetableComponent implements OnInit {
     
     this.sessionForm.controls['course_id'].setValue(this.data[day][i].course_id);
     this.sessionForm.controls['teacher_id'].setValue(this.data[day][i].teacher_id);
+    this.sessionForm.controls['classroom_id'].setValue(this.data[day][i].classroom_id);
     this.sessionForm.controls['day'].setValue(this.data[day][i].day);
     this.sessionForm.controls['type'].setValue(this.data[day][i].type);
     this.sessionForm.controls['timeStartH'].setValue(this.data[day][i].start_time.split(':')[0])
@@ -100,6 +115,7 @@ export class AdminTimetableComponent implements OnInit {
     session.group_id = this.id.toString();
     session.course_id = this.sessionForm.controls['course_id'].value;
     session.teacher_id = this.sessionForm.controls['teacher_id'].value;
+    session.classroom_id = this.sessionForm.controls['classroom_id'].value;
     session.day = this.sessionForm.controls['day'].value;
     session.type = this.sessionForm.controls['type'].value;
     session.start_time = this.sessionForm.controls['timeStartH'].value + ':' + this.sessionForm.controls['timeStartM'].value;

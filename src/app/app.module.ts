@@ -4,7 +4,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { TimetableModule } from './timetable/timetable.module';
+import { MS3 } from './ms3/ms3.module';
 import { AdminComponent } from './admin/admin.component';
 import { TeacherComponent } from './teacher/teacher.component';
 import { StudentComponent } from './student/student.component';
@@ -20,7 +20,7 @@ import { StudentComponent } from './student/student.component';
     BrowserModule,
     AppRoutingModule,
     HttpClientModule,
-    TimetableModule
+    MS3
   ],
   providers: [],
   bootstrap: [AppComponent]

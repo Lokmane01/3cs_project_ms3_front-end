@@ -5,6 +5,7 @@ import { StudentTimetableComponent } from './student-timetable/student-timetable
 import { FormsModule } from '@angular/forms';
 import { TeacherTimetableComponent } from './teacher-timetable/teacher-timetable.component';
 import { StudentAbsenceComponent } from './student-absence/student-absence.component';
+import { TeacherAbsenceComponent } from './teacher-absence/teacher-absence.component';
 
 
 
@@ -14,7 +15,8 @@ import { StudentAbsenceComponent } from './student-absence/student-absence.compo
     AdminTimetableComponent,
     StudentTimetableComponent,
     TeacherTimetableComponent,
-    StudentAbsenceComponent
+    StudentAbsenceComponent,
+    TeacherAbsenceComponent
   ],
   imports: [
     CommonModule,
@@ -25,4 +27,4 @@ import { StudentAbsenceComponent } from './student-absence/student-absence.compo
     StudentTimetableComponent
   ]
 })
-export class TimetableModule { }
+export class MS3 { }
