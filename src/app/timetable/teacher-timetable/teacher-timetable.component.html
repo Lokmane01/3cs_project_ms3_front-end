@@ -43,7 +43,7 @@
                         <input type="date" name="date" #date="ngModel" (change)="selectDate()" ngModel required>
                     </div>
                     <div class="form-group">
-                        <label>Student</label>
+                        <label style="vertical-align: top;">Student</label>
                         <select name="students_id" #student_id="ngModel" ngModel required multiple>
                             <ng-container *ngFor="let student of students">
                                 <option *ngIf="!isAbsent(student)" value="{{student}}">student {{student}}</option>

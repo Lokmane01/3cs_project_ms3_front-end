@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
 import { AbsenceService } from '../services/absence.service';
 import { NgForm } from '@angular/forms';
+import {MatDatepickerModule} from '@angular/material/datepicker';
 import { Absence } from '../absence.model';
 import { ISession } from '../session.model';
 
@@ -24,7 +25,10 @@ export class TeacherTimetableComponent {
   @ViewChild('absenceForm') absenceForm!: NgForm;
   showModal: boolean = false;
 
-  constructor(private timetableService:TimetableService, private absenceService:AbsenceService, private changeDetection: ChangeDetectorRef){}
+
+  constructor(private timetableService:TimetableService, 
+    private absenceService:AbsenceService, 
+    private changeDetection: ChangeDetectorRef){}
   ngOnInit() {
     this.get(this.id);
   }
@@ -42,7 +46,6 @@ export class TeacherTimetableComponent {
   Add(){
     console.log(this.getFormData())
     this.absenceService.addAbsences(this.getFormData()).subscribe((res:any)=>{
-      alert(res.nb)
       this.hide()
     })
   }
