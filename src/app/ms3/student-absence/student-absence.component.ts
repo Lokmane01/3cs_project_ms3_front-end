@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { IAbsence } from '../models/absence.model';
 import { AbsenceService } from '../services/absence.service';
 
@@ -7,7 +7,7 @@ import { AbsenceService } from '../services/absence.service';
   templateUrl: './student-absence.component.html',
   styleUrls: ['./student-absence.component.css']
 })
-export class StudentAbsenceComponent {
+export class StudentAbsenceComponent implements OnInit{
   id:string = "2";
   absences:IAbsence[] = []
 

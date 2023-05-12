@@ -10,7 +10,7 @@
         </thead>
         <tbody class="border-top-0">
             <tr *ngFor="let absence of absences ">
-                <td>{{absence.date.split('T')[0].split('-').reverse().join('-')}}</td>
+                <td>{{absence.date.toString().split('T')[0].split('-').reverse().join('-')}}</td>
                 <td>{{absence.status == 1 ? 'justified':'not justified'}}</td>
                 <td>{{absence.session_id}}</td>
             </tr>
