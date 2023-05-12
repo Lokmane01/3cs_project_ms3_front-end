@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { IAbsence } from '../absence.model';
+import { IAbsence } from '../models/absence.model';
 
 @Injectable({
   providedIn: 'root'

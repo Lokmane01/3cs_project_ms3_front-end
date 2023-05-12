@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { IAbsence } from '../absence.model';
+import { IAbsence } from '../models/absence.model';
 import { AbsenceService } from '../services/absence.service';
 
 @Component({

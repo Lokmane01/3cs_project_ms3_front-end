@@ -2,8 +2,8 @@ import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
 import { AbsenceService } from '../services/absence.service';
 import { NgForm } from '@angular/forms';
-import { Absence } from '../absence.model';
-import { ISession } from '../session.model';
+import { Absence } from '../models/absence.model';
+import { ISession } from '../models/session.model';
 
 @Component({
   selector: 'app-teacher-timetable',

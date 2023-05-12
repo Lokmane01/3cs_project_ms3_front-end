@@ -3,7 +3,7 @@ import { TimetableService } from '../services/timetable.service';
 import { ClassroomService } from '../services/classroom.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
-import { Session } from '../session.model';
+import { Session } from '../models/session.model';
 
 @Component({
   selector: 'app-admin-timetable',
@@ -36,7 +36,6 @@ export class AdminTimetableComponent implements OnInit {
     let session = this.getFormData();
     this.timetableService.editSession(this.sessionID,session).subscribe((err)=>{
       this.hide()
-      console.log(err)
       this.sessionForm.reset()
       this.get(this.id)
     })
