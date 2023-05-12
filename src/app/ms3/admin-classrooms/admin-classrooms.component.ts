@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { ClassroomService } from '../services/classroom.service';
 import { IClassroom } from '../models/classroom.model';
@@ -8,7 +8,7 @@ import { IClassroom } from '../models/classroom.model';
   templateUrl: './admin-classrooms.component.html',
   styleUrls: ['./admin-classrooms.component.css']
 })
-export class AdminClassroomsComponent {
+export class AdminClassroomsComponent implements OnInit{
   classroom!:IClassroom;
   classrooms:IClassroom[] = []
 
