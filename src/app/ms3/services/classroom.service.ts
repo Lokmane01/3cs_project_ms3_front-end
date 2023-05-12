@@ -12,8 +12,8 @@ export class ClassroomService {
   getAll(){
     return this.http.get('http://localhost:3000/classroom',{responseType:'json'});
   }
-  add(id:string|undefined, absence:IClassroom){
-    return this.http.post('http://localhost:3000/classroom/'+id,absence,{responseType:'json'});
+  add(absence:IClassroom){
+    return this.http.post('http://localhost:3000/classroom/',absence,{responseType:'json'});
   }
   edit(id:string|undefined, absence:IClassroom){
     return this.http.put('http://localhost:3000/classroom/'+id,absence,{responseType:'json'});
