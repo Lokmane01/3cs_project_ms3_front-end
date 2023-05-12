@@ -34,6 +34,7 @@ export class TeacherAbsenceComponent implements OnInit{
   }
   showEditModal(absence:IAbsence){
     this.absence = absence;
+    this.absenceForm.controls['status'].setValue(absence.status)
     this.showModal = true
   }
   

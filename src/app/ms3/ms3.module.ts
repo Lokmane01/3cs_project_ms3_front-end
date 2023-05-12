@@ -6,7 +6,9 @@ import { FormsModule } from '@angular/forms';
 import { TeacherTimetableComponent } from './teacher-timetable/teacher-timetable.component';
 import { StudentAbsenceComponent } from './student-absence/student-absence.component';
 import { TeacherAbsenceComponent } from './teacher-absence/teacher-absence.component';
-import { AdminEventComponent } from './admin-event/admin-event.component';
+import { AdminClassroomsComponent } from './admin-classrooms/admin-classrooms.component';
+import { StudentEventsComponent } from './student-events/student-events.component';
+import { AdminEventsComponent } from './admin-events/admin-events.component';
 
 
 
@@ -18,7 +20,9 @@ import { AdminEventComponent } from './admin-event/admin-event.component';
     TeacherTimetableComponent,
     StudentAbsenceComponent,
     TeacherAbsenceComponent,
-    AdminEventComponent
+    AdminClassroomsComponent,
+    StudentEventsComponent,
+    AdminEventsComponent
   ],
   imports: [
     CommonModule,

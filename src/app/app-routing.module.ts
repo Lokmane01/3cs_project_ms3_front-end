@@ -9,6 +9,9 @@ import { StudentComponent } from './student/student.component';
 import { TeacherTimetableComponent } from './ms3/teacher-timetable/teacher-timetable.component';
 import { StudentAbsenceComponent } from './ms3/student-absence/student-absence.component';
 import { TeacherAbsenceComponent } from './ms3/teacher-absence/teacher-absence.component';
+import { AdminClassroomsComponent } from './ms3/admin-classrooms/admin-classrooms.component';
+import { AdminEventsComponent } from './ms3/admin-events/admin-events.component';
+import { StudentEventsComponent } from './ms3/student-events/student-events.component';
 
 const routes: Routes = [
   {
@@ -27,6 +30,11 @@ const routes: Routes = [
         path:'absences',
         pathMatch:'full',
         component:StudentAbsenceComponent
+      },
+      {
+        title:'Admin classrooms',
+        path:'classrooms',
+        component:StudentEventsComponent
       }
     ]
   },
@@ -65,6 +73,16 @@ const routes: Routes = [
         title:'Admin timetable',
         path:'timetable/:id',
         component:AdminTimetableComponent
+      },
+      {
+        title:'Admin classrooms',
+        path:'classrooms',
+        component:AdminClassroomsComponent
+      },
+      {
+        title:'Admin events',
+        path:'events',
+        component:AdminEventsComponent
       }
     ]
   },

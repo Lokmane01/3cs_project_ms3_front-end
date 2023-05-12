@@ -1,0 +1,50 @@
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
+import { ClassroomService } from '../services/classroom.service';
+import { IClassroom } from '../models/classroom.model';
+
+@Component({
+  selector: 'app-admin-classrooms',
+  templateUrl: './admin-classrooms.component.html',
+  styleUrls: ['./admin-classrooms.component.css']
+})
+export class AdminClassroomsComponent {
+  classroom!:IClassroom;
+  classrooms:IClassroom[] = []
+
+  @ViewChild('classroomForm') classroomForm!: NgForm;
+  showModal: boolean = false;
+
+  constructor(private classroomService:ClassroomService, private changeDetection: ChangeDetectorRef){}
+  ngOnInit() {
+    this.get();
+  }
+  get(){
+    this.classroomService.getAll().subscribe((res:any)=>{
+      this.classrooms = res;
+      this.changeDetection.detectChanges()
+    })
+  }
+  delete(id:string|undefined){
+    this.classroomService.delete(id).subscribe((res)=>{
+      this.get();
+    })
+  }
+  showEditModal(classroom:IClassroom){
+    this.classroom = classroom;
+    this.classroomForm.controls['name'].setValue(classroom.name)
+    this.showModal = true
+  }
+  
+  hide() {
+    this.showModal = false
+    this.classroomForm.resetForm()
+  }
+  save(){
+    this.classroom.name = this.classroomForm.controls['name'].value;
+    this.classroomService.edit(this.classroom._id,this.classroom).subscribe((res)=>{
+      this.get();
+      this.hide()
+    })
+  }
+}

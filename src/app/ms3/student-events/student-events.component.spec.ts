@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AdminEventComponent } from './admin-event.component';
+import { StudentEventsComponent } from './student-events.component';
 
-describe('AdminEventComponent', () => {
-  let component: AdminEventComponent;
-  let fixture: ComponentFixture<AdminEventComponent>;
+describe('StudentEventsComponent', () => {
+  let component: StudentEventsComponent;
+  let fixture: ComponentFixture<StudentEventsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AdminEventComponent ]
+      declarations: [ StudentEventsComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AdminEventComponent);
+    fixture = TestBed.createComponent(StudentEventsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
