@@ -50,6 +50,10 @@
                         <input name="description" #description="ngModel" ngModel required>
                     </div>
                     <div class="form-group">
+                        <label style="vertical-align: top;">Image</label>
+                        <input type="file" accept="image/*" name="image" #image="ngModel" ngModel required>
+                    </div>
+                    <div class="form-group">
                         <label style="vertical-align: top;">Levels</label>
                         <select name="level" #level="ngModel" ngModel>
                             <option value="1">1</option>

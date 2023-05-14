@@ -41,14 +41,14 @@ export class AdminEventsComponent  implements OnInit{
   }
   add(){
     let event = this.getFormData();
-    this.eventService.add(event).subscribe((res)=>{
+    this.eventService.add(event,this.eventForm.controls['image'].value).subscribe((res)=>{
       this.get();
       this.hide()
     })
   }
   save(){
     let event = this.getFormData();
-    this.eventService.edit(this.event_id,event).subscribe((res)=>{
+    this.eventService.edit(this.event_id,event,this.eventForm.controls['image'].value).subscribe((res)=>{
       this.get();
       this.hide()
     })
