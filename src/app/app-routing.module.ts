@@ -32,8 +32,8 @@ const routes: Routes = [
         component:StudentAbsenceComponent
       },
       {
-        title:'Admin classrooms',
-        path:'classrooms',
+        title:'Student events',
+        path:'events',
         component:StudentEventsComponent
       }
     ]

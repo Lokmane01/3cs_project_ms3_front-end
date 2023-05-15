@@ -12,6 +12,7 @@ export class AdminEventsComponent  implements OnInit{
   event_id!:string;
   events:IEvent[] = []
   ModalAdd:boolean = false
+  @ViewChild("img") image!:any
 
   @ViewChild('eventForm') eventForm!: NgForm;
   showModal: boolean = false;
@@ -41,14 +42,15 @@ export class AdminEventsComponent  implements OnInit{
   }
   add(){
     let event = this.getFormData();
-    this.eventService.add(event,this.eventForm.controls['image'].value).subscribe((res)=>{
+    this.eventService.add(event,this.image.nativeElement.files[0]).subscribe((res)=>{
       this.get();
       this.hide()
     })
   }
   save(){
     let event = this.getFormData();
-    this.eventService.edit(this.event_id,event,this.eventForm.controls['image'].value).subscribe((res)=>{
+    console.log(this.image)
+    this.eventService.edit(this.event_id,event,this.image.nativeElement.files[0]).subscribe((res)=>{
       this.get();
       this.hide()
     })
