@@ -11,6 +11,18 @@
 }
 
 /*table*/
+.select > div {
+    width: 30%;
+    margin-right: 3%;
+    display: inline-block;
+}
+.select > div label{
+    width: 20%;
+    margin-right: 5%;
+}
+.select > div select{
+    width: 65%;
+}
 th,td{
     padding: 16px;
     text-align: center;

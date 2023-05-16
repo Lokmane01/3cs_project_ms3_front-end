@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { EventService } from '../services/event.service';
 import { Event, IEvent } from '../models/event.model';
+import { MsService } from '../services/ms.service';
 
 @Component({
   selector: 'app-admin-events',
@@ -16,10 +17,12 @@ export class AdminEventsComponent  implements OnInit{
 
   @ViewChild('eventForm') eventForm!: NgForm;
   showModal: boolean = false;
-
-  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef){}
+  levels:any = [];
+  yearsList:any = [];
+  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef,private ms:MsService){}
   ngOnInit() {
     this.get();
+    this.getLevels();
   }
   get(){
     this.eventService.getAll().subscribe((res:any)=>{
@@ -39,6 +42,7 @@ export class AdminEventsComponent  implements OnInit{
   hide() {
     this.showModal = false
     this.eventForm.resetForm()
+    this.yearsList = []
   }
   add(){
     let event = this.getFormData();
@@ -53,6 +57,19 @@ export class AdminEventsComponent  implements OnInit{
     this.eventService.edit(this.event_id,event,this.image.nativeElement.files[0]).subscribe((res)=>{
       this.get();
       this.hide()
+    })
+  }
+  
+  getLevels(){
+    this.ms.getLevels().subscribe((res)=>{
+      this.levels = res;
+      this.changeDetection.detectChanges();
+    })
+  }
+  getYearsByLevel(event:any){
+    this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
+      this.yearsList = res;
+      this.changeDetection.detectChanges();
     })
   }
   showEditModal(event:IEvent){

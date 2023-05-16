@@ -4,6 +4,7 @@ import { ClassroomService } from '../services/classroom.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgForm } from '@angular/forms';
 import { Session } from '../models/session.model';
+import { MsService } from '../services/ms.service';
 
 @Component({
   selector: 'app-admin-timetable',
@@ -22,11 +23,21 @@ export class AdminTimetableComponent implements OnInit {
   @ViewChild('sessionForm') sessionForm!: NgForm;
   showModal: boolean = false;
   ModalAdd:boolean = true;
-  constructor(private route: ActivatedRoute, private router: Router, private changeDetection: ChangeDetectorRef, private timetableService: TimetableService, private classroomService: ClassroomService) { }
+
+  levels:any = [];
+  years:any = [];
+  groups:any = [];
+  courses:any = [];
+  teachers:any = [];
+  constructor(private route: ActivatedRoute, private router: Router, private changeDetection: ChangeDetectorRef, private timetableService: TimetableService, private classroomService: ClassroomService,private ms:MsService) { }
+
   ngOnInit() {
+    /*
     this.id = this.route.snapshot.params['id'];
     if (this.id > 0)
       this.get(this.id);
+    */
+   this.getLevels();
     this.classroomService.getAll().subscribe((res)=>{
       this.classrooms = res
     })
@@ -61,6 +72,44 @@ export class AdminTimetableComponent implements OnInit {
       this.data = All.sessions;
       this.days = All.days;
       this.times = All.times;
+      this.changeDetection.detectChanges();
+    })
+  }
+
+  setId(event:any){
+    this.id = event.target.value;
+    this.get(this.id)
+  }
+  getLevels(){
+    this.ms.getLevels().subscribe((res)=>{
+      this.levels = res;
+      this.changeDetection.detectChanges();
+    })
+  }
+  getYearsByLevel(event:any){
+    this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
+      this.years = res;
+      this.groups = [];
+      this.id = -1;
+      this.changeDetection.detectChanges();
+    })
+  }
+  getGroupsByYear(event:any){
+    this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
+      this.groups = res;
+      this.id = -1;
+      this.changeDetection.detectChanges();
+    })
+  }
+  getCoursesByGroupe(event:any){
+    this.ms.getCoursesByGroupe(event.target.value).subscribe((res)=>{
+      this.courses = res;
+      this.changeDetection.detectChanges();
+    })
+  }
+  getTeachersByLevel(event:any){
+    this.ms.getTeachersByLevel(event.target.value).subscribe((res)=>{
+      this.teachers = res;
       this.changeDetection.detectChanges();
     })
   }
