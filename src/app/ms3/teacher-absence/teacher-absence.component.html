@@ -4,7 +4,7 @@
         <thead>
             <tr>      
                 <th>Date</th>     
-                <th>Session</th>
+                <th>Course</th>
                 <th>Student</th>
                 <th>Status</th>
                 <th></th>
@@ -13,8 +13,8 @@
         <tbody class="border-top-0">
             <tr *ngFor="let absence of absences ">
                 <td>{{getDay(absence.date)}} {{absence.date.toString().split('T')[0].split('-').reverse().join('-')}}</td>
-                <td>{{absence.session_id}}</td>
-                <td>{{absence.student_id}}</td>
+                <td>{{absence.course_name}}</td>
+                <td>{{absence.student_full_name}}</td>
                 <td>{{absence.status == 1 ? 'justified':'not justified'}}</td>
                 <td>
                     <span class="badge badge-primary" (click)="showEditModal(absence)">Edit</span>

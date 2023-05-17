@@ -11,10 +11,15 @@
 }
 
 /*table*/
+.select > * {
+    width: 21%;
+    margin-right: 2%;
+    margin-left: 2%;
+    display: inline-block;    
+    min-width: 196px;
+}
 .select > div {
-    width: 30%;
-    margin-right: 3%;
-    display: inline-block;
+    margin-top: 10px;
 }
 .select > div label{
     width: 20%;

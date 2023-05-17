@@ -68,12 +68,12 @@ const routes: Routes = [
         path:'timetable',
         pathMatch:'full',
         component:AdminTimetableComponent
-      },
+      },/*
       {
         title:'Admin timetable',
         path:'timetable/:id',
         component:AdminTimetableComponent
-      },
+      },*/
       {
         title:'Admin classrooms',
         path:'classrooms',

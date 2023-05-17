@@ -12,8 +12,9 @@
             <tr *ngFor="let item of days ">
                 <td>{{daysOfWeek[item]}}</td>
                 <ng-container *ngFor="let session of data[item]">
-                    <td class="position-relative session" *ngIf="session.group_id else e" [colSpan]="session.colspan" (click)="show(session._id)" [ngClass]="{'currentSession':session.isCurrentSession}">
-                        {{session.type+" "+session.name}}
+                    <td class="position-relative session" *ngIf="session.group_id else e" [colSpan]="session.colspan" (click)="show(session._id,session.group_id)" [ngClass]="{'currentSession':session.isCurrentSession}">
+                        {{session.type+" "+session.course_name}}
+                        <br>{{session.classroom_name}}
                     </td>
                     <ng-template #e>
                         <td [colSpan]="session.colspan"></td>
@@ -46,7 +47,7 @@
                         <label style="vertical-align: top;">Student</label>
                         <select name="students_id" #student_id="ngModel" ngModel required multiple>
                             <ng-container *ngFor="let student of students">
-                                <option *ngIf="!isAbsent(student)" value="{{student}}">student {{student}}</option>
+                                <option value="{{student.id}}">{{student.name}}</option>
                             </ng-container>
                         </select>
                     </div>

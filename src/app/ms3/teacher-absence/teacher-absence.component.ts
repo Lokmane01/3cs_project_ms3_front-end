@@ -10,7 +10,7 @@ import { IAbsence } from '../models/absence.model';
 })
 export class TeacherAbsenceComponent implements OnInit{
   daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  id:string = "2";
+  id:string = "10";
   absence!:IAbsence;
   absences:IAbsence[] = []
 

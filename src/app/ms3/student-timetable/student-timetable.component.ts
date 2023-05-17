@@ -11,7 +11,7 @@ export class StudentTimetableComponent implements OnInit{
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];
-  id:number = 2;
+  id:number = 14;
   constructor(private timetableService:TimetableService){}
   ngOnInit() {
     this.get(this.id);

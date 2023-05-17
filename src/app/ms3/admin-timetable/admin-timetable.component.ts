@@ -81,33 +81,46 @@ export class AdminTimetableComponent implements OnInit {
     this.get(this.id)
   }
   getLevels(){
+    this.levels = [];
+    this.teachers = [];
+    this.years = [];
+    this.groups = [];
+    this.data = [];this.id = -1;
+    this.courses = [];
     this.ms.getLevels().subscribe((res)=>{
       this.levels = res;
       this.changeDetection.detectChanges();
     })
   }
   getYearsByLevel(event:any){
+    this.years = [];
+    this.groups = [];
+    this.data = [];this.id = -1;
+    this.courses = [];
     this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
       this.years = res;
       this.groups = [];
-      this.id = -1;
       this.changeDetection.detectChanges();
     })
   }
   getGroupsByYear(event:any){
+    this.data = [];this.id = -1;
+    this.data = [];this.id = -1;
+    this.courses = [];
     this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
       this.groups = res;
-      this.id = -1;
       this.changeDetection.detectChanges();
     })
   }
   getCoursesByGroupe(event:any){
+    this.courses = [];
     this.ms.getCoursesByGroupe(event.target.value).subscribe((res)=>{
       this.courses = res;
       this.changeDetection.detectChanges();
     })
   }
   getTeachersByLevel(event:any){
+    this.teachers = [];
     this.ms.getTeachersByLevel(event.target.value).subscribe((res)=>{
       this.teachers = res;
       this.changeDetection.detectChanges();
@@ -161,8 +174,11 @@ export class AdminTimetableComponent implements OnInit {
   getFormData():Session{
     let session = new Session();
     session.group_id = this.id.toString();
+    session.group_name = this.groups.find((item:any)=>{return item.id == this.id}).name;
     session.course_id = this.sessionForm.controls['course_id'].value;
+    session.course_name = this.courses.find((item:any)=>{return item.id == session.course_id}).name;
     session.teacher_id = this.sessionForm.controls['teacher_id'].value;
+    session.teacher_full_name = this.teachers.find((item:any)=>{return item.id == session.teacher_id}).name;
     session.classroom_id = this.sessionForm.controls['classroom_id'].value;
     session.day = this.sessionForm.controls['day'].value;
     session.type = this.sessionForm.controls['type'].value;

@@ -21,8 +21,10 @@
                 <option *ngFor="let group of groups" value="{{group.id}}">{{group.name}}</option>
             </select>
         </div>
+        <div>
+            <button class="btn btn-primary d-block mx-auto" style="max-width: 148px;"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="id>0">Add session</button>
+        </div>
     </div>
-    <button class="btn btn-primary mt-4"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="id>0">Add session</button>
     <table class="table table-bordered mt-4" style="border-collapse: collapse;" *ngIf="data.length>0">
         <thead>
             <tr>      
@@ -37,8 +39,8 @@
                 <td>{{daysOfWeek[item]}}</td>
                 <ng-container *ngFor="let session of data[item]">
                     <td class="position-relative" *ngIf="session.group_id else e" [colSpan]="session.colspan">
-                        {{session.type+" "+session.name}}
-                        <br>{{getClassroomName(session.classroom_id)}}
+                        {{session.type+" "+session.course_name}}
+                        <br>{{session.classroom_name}}
                         <div class="sessionControl p-2">
                             <span class="badge badge-primary" (click)="showEditModal(session._id,item)">Edit</span>
                             <span class="badge badge-danger ml-2" (click)="delete(session._id)">delete</span>

@@ -13,7 +13,8 @@
                 <td>{{daysOfWeek[item]}}</td>
                 <ng-container *ngFor="let session of data[item]">
                     <td class="position-relative" *ngIf="session.group_id else e" [colSpan]="session.colspan" [ngClass]="{'currentSession':session.isCurrentSession}">
-                        {{session.type+" "+session.name}}
+                        {{session.type+" "+session.course_name}}
+                        <br>{{session.classroom_name}}
                     </td>
                     <ng-template #e>
                         <td [colSpan]="session.colspan"></td>
