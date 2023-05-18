@@ -57,7 +57,7 @@
                     <td class="position-relative" *ngIf="session.group_id else e" [colSpan]="session.colspan">
                         {{session.type+" "+session.course_name}}
                         <br>{{session.classroom_name}}
-                        <div class="sessionControl p-2">
+                        <div class="sessionControl p-2" *ngIf="group_id!=''">
                             <span class="badge badge-primary" (click)="showEditModal(session._id,item)">Edit</span>
                             <span class="badge badge-danger ml-2" (click)="delete(session._id)">delete</span>
                         </div>

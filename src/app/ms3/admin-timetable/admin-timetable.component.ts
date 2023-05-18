@@ -17,9 +17,9 @@ export class AdminTimetableComponent implements OnInit {
   times: any[] = [];
   days: number[] = [];
   classrooms:any = [];
-  group_id!:string;
-  teacher_id!:string;
-  classroom_id!:string
+  group_id:string = "";
+  teacher_id:string = "";
+  classroom_id:string = "";
   sessionID!:string;
 
   @ViewChild('sessionForm') sessionForm!: NgForm;
@@ -64,13 +64,14 @@ export class AdminTimetableComponent implements OnInit {
     this.data = [];
     this.times = [];
     this.days = [];
-    this.timetableService.getTimetableByGroupAndTeacherAndClassroom(this.group_id,this.teacher_id,this.classroom_id).subscribe((data: any) => {
-      let All = this.timetableService.getDataForTable(data);
-      this.data = All.sessions;
-      this.days = All.days;
-      this.times = All.times;
-      this.changeDetection.detectChanges();
-    })
+    if(this.group_id != "" || this.teacher_id != "" || this.classroom_id != "")
+      this.timetableService.getTimetableByGroupAndTeacherAndClassroom(this.group_id,this.teacher_id,this.classroom_id).subscribe((data: any) => {
+        let All = this.timetableService.getDataForTable(data);
+        this.data = All.sessions;
+        this.days = All.days;
+        this.times = All.times;
+        this.changeDetection.detectChanges();
+      })
   }
 
   setGroupId(event:any){
@@ -90,7 +91,7 @@ export class AdminTimetableComponent implements OnInit {
     this.teachers = [];
     this.years = [];
     this.groups = [];
-    this.data = [];this.group_id = "";
+    this.group_id = "";
     this.courses = [];
     this.ms.getLevels().subscribe((res)=>{
       this.levels = res;
@@ -100,7 +101,7 @@ export class AdminTimetableComponent implements OnInit {
   getYearsByLevel(event:any){
     this.years = [];
     this.groups = [];
-    this.data = [];this.group_id = "";
+    this.group_id = "";
     this.courses = [];
     this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
       this.years = res;
@@ -109,8 +110,7 @@ export class AdminTimetableComponent implements OnInit {
     })
   }
   getGroupsByYear(event:any){
-    this.data = [];this.group_id = "";
-    this.data = [];this.group_id = "";
+    this.group_id = "";
     this.courses = [];
     this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
       this.groups = res;
