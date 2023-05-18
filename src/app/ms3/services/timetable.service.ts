@@ -18,6 +18,22 @@ export class TimetableService {
     return this.http.get('http://localhost:3000/timetable/byteacher/'+id,{responseType:'json'});
 
   }
+  getTimetableByGroupAndTeacherAndClassroom(group_id:string,teacher_id:string,classroom_id:string){
+    let url = 'http://localhost:3000/timetable/filter?';
+    if(group_id!=undefined && group_id!="") 
+      url +='group_id='+group_id
+
+    if(url.at(url.length-1)!="?") 
+      url +='&';
+    if(teacher_id!=undefined && teacher_id!="") 
+      url +='teacher_id='+teacher_id ;
+
+    if(url.at(url.length-1)!="?") 
+      url +='&';
+    if(classroom_id!=undefined && classroom_id!="") 
+      url +='classroom_id='+classroom_id;
+    return this.http.get(url,{responseType:'json'});
+  }
   addSession(session:ISession){
     return this.http.post('http://localhost:3000/timetable/',session,{responseType:'json'});
   }

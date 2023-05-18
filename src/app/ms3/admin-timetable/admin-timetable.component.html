@@ -16,13 +16,29 @@
         </div>
         <div>
             <label>Group: </label>
-            <select (change)="setId($event);getCoursesByGroupe($event)">
-                <option value="-1"></option>
+            <select (change)="setGroupId($event);getCoursesByGroupe($event)">
+                <option></option>
                 <option *ngFor="let group of groups" value="{{group.id}}">{{group.name}}</option>
             </select>
         </div>
         <div>
-            <button class="btn btn-primary d-block mx-auto" style="max-width: 148px;"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="id>0">Add session</button>
+            <button class="btn btn-primary d-block mx-auto" style="max-width: 148px;"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="group_id!=''">Add session</button>
+        </div>
+    </div>
+    <div class="select">
+        <div>
+            <label>Teacher: </label>
+            <select (change)="setTeacherId($event)">
+                <option></option>
+                <option *ngFor="let teacher of teachers" value="{{teacher.id}}">{{teacher.name}}</option>
+            </select>
+        </div>
+        <div>
+            <label>Classroom: </label>
+            <select (change)="setClassroomId($event)">
+                <option value=""></option>
+                <option *ngFor="let classroom of classrooms" value="{{classroom._id}}">{{classroom.name}}</option>
+            </select>
         </div>
     </div>
     <table class="table table-bordered mt-4" style="border-collapse: collapse;" *ngIf="data.length>0">

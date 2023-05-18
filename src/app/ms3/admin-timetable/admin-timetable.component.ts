@@ -17,7 +17,9 @@ export class AdminTimetableComponent implements OnInit {
   times: any[] = [];
   days: number[] = [];
   classrooms:any = [];
-  id: number = -1;
+  group_id!:string;
+  teacher_id!:string;
+  classroom_id!:string
   sessionID!:string;
 
   @ViewChild('sessionForm') sessionForm!: NgForm;
@@ -32,12 +34,7 @@ export class AdminTimetableComponent implements OnInit {
   constructor(private route: ActivatedRoute, private router: Router, private changeDetection: ChangeDetectorRef, private timetableService: TimetableService, private classroomService: ClassroomService,private ms:MsService) { }
 
   ngOnInit() {
-    /*
-    this.id = this.route.snapshot.params['id'];
-    if (this.id > 0)
-      this.get(this.id);
-    */
-   this.getLevels();
+    this.getLevels();
     this.classroomService.getAll().subscribe((res)=>{
       this.classrooms = res
     })
@@ -48,26 +45,26 @@ export class AdminTimetableComponent implements OnInit {
     this.timetableService.editSession(this.sessionID,session).subscribe((err)=>{
       this.hide()
       this.sessionForm.reset()
-      this.get(this.id)
+      this.get()
     })
   }
   delete(id:string){
     this.timetableService.deleteSession(id).subscribe(()=>{
-      this.get(this.id)
+      this.get()
     })
   }
   save() {
     let session = this.getFormData();
     this.timetableService.addSession(session).subscribe((err) => {
       this.hide()
-      this.get(this.id)
+      this.get()
     })
   }
-  get(id: number) {
+  get() {
     this.data = [];
     this.times = [];
     this.days = [];
-    this.timetableService.getTimetableByGroup(id).subscribe((data: any) => {
+    this.timetableService.getTimetableByGroupAndTeacherAndClassroom(this.group_id,this.teacher_id,this.classroom_id).subscribe((data: any) => {
       let All = this.timetableService.getDataForTable(data);
       this.data = All.sessions;
       this.days = All.days;
@@ -76,16 +73,24 @@ export class AdminTimetableComponent implements OnInit {
     })
   }
 
-  setId(event:any){
-    this.id = event.target.value;
-    this.get(this.id)
+  setGroupId(event:any){
+    this.group_id = event.target.value;
+    this.get()
+  }
+  setTeacherId(event:any){
+    this.teacher_id = event.target.value;
+    this.get()
+  }
+  setClassroomId(event:any){
+    this.classroom_id = event.target.value;
+    this.get()
   }
   getLevels(){
     this.levels = [];
     this.teachers = [];
     this.years = [];
     this.groups = [];
-    this.data = [];this.id = -1;
+    this.data = [];this.group_id = "";
     this.courses = [];
     this.ms.getLevels().subscribe((res)=>{
       this.levels = res;
@@ -95,7 +100,7 @@ export class AdminTimetableComponent implements OnInit {
   getYearsByLevel(event:any){
     this.years = [];
     this.groups = [];
-    this.data = [];this.id = -1;
+    this.data = [];this.group_id = "";
     this.courses = [];
     this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
       this.years = res;
@@ -104,8 +109,8 @@ export class AdminTimetableComponent implements OnInit {
     })
   }
   getGroupsByYear(event:any){
-    this.data = [];this.id = -1;
-    this.data = [];this.id = -1;
+    this.data = [];this.group_id = "";
+    this.data = [];this.group_id = "";
     this.courses = [];
     this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
       this.groups = res;
@@ -135,18 +140,6 @@ export class AdminTimetableComponent implements OnInit {
       return ""
   }
 
-  
-  public nav(event: any) {
-    this.id = event.target.value;
-    if (this.id > 0) {
-      this.router.navigate(['admin', 'timetable', this.id]);
-      this.get(this.id);
-    } else {
-      this.router.navigate(['admin', 'timetable']);
-      this.data = [];
-      this.changeDetection.detectChanges();
-    }
-  }
   show() {
     this.showModal = true
     this.ModalAdd = true
@@ -173,12 +166,12 @@ export class AdminTimetableComponent implements OnInit {
   }
   getFormData():Session{
     let session = new Session();
-    session.group_id = this.id.toString();
-    session.group_name = this.groups.find((item:any)=>{return item.id == this.id}).name;
+    session.group_id = this.group_id.toString();
+    session.group_name = this.groups.find((item:any)=>{return item.group_id == this.group_id}).name;
     session.course_id = this.sessionForm.controls['course_id'].value;
-    session.course_name = this.courses.find((item:any)=>{return item.id == session.course_id}).name;
+    session.course_name = this.courses.find((item:any)=>{return item.group_id == session.course_id}).name;
     session.teacher_id = this.sessionForm.controls['teacher_id'].value;
-    session.teacher_full_name = this.teachers.find((item:any)=>{return item.id == session.teacher_id}).name;
+    session.teacher_full_name = this.teachers.find((item:any)=>{return item.group_id == session.teacher_id}).name;
     session.classroom_id = this.sessionForm.controls['classroom_id'].value;
     session.day = this.sessionForm.controls['day'].value;
     session.type = this.sessionForm.controls['type'].value;
