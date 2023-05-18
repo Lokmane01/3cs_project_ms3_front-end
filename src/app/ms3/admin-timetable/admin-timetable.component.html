@@ -22,7 +22,7 @@
             </select>
         </div>
         <div>
-            <button class="btn btn-primary d-block mx-auto" style="max-width: 148px;"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="group_id!=''">Add session</button>
+            <button class="btn btn-primary d-block mx-auto" style="max-width: 148px;"  data-toggle="modal" data-target="#exampleModalCenter" (click)="show()" *ngIf="s_group_id!=''">Add session</button>
         </div>
     </div>
     <div class="select">
@@ -56,8 +56,10 @@
                 <ng-container *ngFor="let session of data[item]">
                     <td class="position-relative" *ngIf="session.group_id else e" [colSpan]="session.colspan">
                         {{session.type+" "+session.course_name}}
-                        <br>{{session.classroom_name}}
-                        <div class="sessionControl p-2" *ngIf="group_id!=''">
+                        <span *ngIf="s_group_id==''">{{session.group_name}}</span>
+                        <span *ngIf="s_classroom_id==''">{{session.classroom_name}}</span>
+                        <span *ngIf="s_teacher_id==''">{{session.teacher_full_name}}</span>
+                        <div class="sessionControl p-2" *ngIf="s_group_id!=''">
                             <span class="badge badge-primary" (click)="showEditModal(session._id,item)">Edit</span>
                             <span class="badge badge-danger ml-2" (click)="delete(session._id)">delete</span>
                         </div>

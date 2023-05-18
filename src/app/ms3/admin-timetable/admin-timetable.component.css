@@ -28,9 +28,13 @@
 .select > div select{
     width: 50%;
 }
+/*table*/
 th,td{
     padding: 16px;
     text-align: center;
+}
+td span{
+    display: block;
 }
 .sessionControl{
     position: absolute;
