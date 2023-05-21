@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
 import { AbsenceService } from '../services/absence.service';
-import { NgForm } from '@angular/forms';
+import { NgForm, NgModel } from '@angular/forms';
 import { Absence } from '../models/absence.model';
 import { ISession } from '../models/session.model';
 import { MsService } from '../services/ms.service';
@@ -16,6 +16,7 @@ export class TeacherTimetableComponent {
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];
+  day!:number;
   session_id!:string;
   AbsencesBySession:ISession[] = []
   id:number = 10;
@@ -23,6 +24,7 @@ export class TeacherTimetableComponent {
   
 
   @ViewChild('absenceForm') absenceForm!: NgForm;
+  @ViewChild('date') date!: NgModel;
   showModal: boolean = false;
 
 
@@ -49,9 +51,10 @@ export class TeacherTimetableComponent {
       this.hide()
     })
   }
-  show(session_id:string, group_id:string) {
+  show(session_id:string, group_id:string, day:number) {
     this.session_id = session_id
     this.showModal = true
+    this.day = day
     this.ms.getStudentsByGroupe(group_id).subscribe((res)=>{
       this.students = res;
     })
@@ -63,15 +66,20 @@ export class TeacherTimetableComponent {
     this.students = []
   }
   selectDate(){
-    this.absenceService.getAbsencesBySessionAndDate(this.session_id,this.absenceForm.controls['date'].value).subscribe((res:any)=>{
-      this.AbsencesBySession = res;
-      let newList = [];
-      for(let student of this.students)
-        if(!this.isAbsent(student.id))
-          newList.push(student);
-      this.students = newList;
-      this.changeDetection.detectChanges()
-    })
+    let date = new Date(this.absenceForm.controls['date'].value);
+    if(date.getDay()== this.day){
+      this.absenceService.getAbsencesBySessionAndDate(this.session_id,this.absenceForm.controls['date'].value).subscribe((res:any)=>{
+        this.AbsencesBySession = res;
+        let newList = [];
+        for(let student of this.students)
+          if(!this.isAbsent(student.id))
+            newList.push(student);
+        this.students = newList;
+        this.changeDetection.detectChanges()
+      });
+    }else{
+      this.absenceForm.reset()
+    }
   }
   getFormData():Absence[]{
     let absences:Absence[] = [];
