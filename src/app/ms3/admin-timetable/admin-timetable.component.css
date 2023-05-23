@@ -33,7 +33,7 @@ th,td{
     padding: 16px;
     text-align: center;
 }
-td span{
+td>span{
     display: block;
 }
 .sessionControl{

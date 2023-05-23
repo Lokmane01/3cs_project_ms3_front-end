@@ -53,7 +53,6 @@ export class AdminEventsComponent  implements OnInit{
   }
   save(){
     let event = this.getFormData();
-    console.log(this.image)
     this.eventService.edit(this.event_id,event,this.image.nativeElement.files[0]).subscribe((res)=>{
       this.get();
       this.hide()
