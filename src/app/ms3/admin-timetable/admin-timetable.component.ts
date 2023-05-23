@@ -36,7 +36,8 @@ export class AdminTimetableComponent implements OnInit {
   ngOnInit() {
     this.getLevels();
     this.classroomService.getAll().subscribe((res)=>{
-      this.classrooms = res
+      this.classrooms = res;
+      this.changeDetection.detectChanges();
     })
   }
 
@@ -91,7 +92,6 @@ export class AdminTimetableComponent implements OnInit {
     this.teachers = [];
     this.years = [];
     this.groups = [];
-    this.s_group_id = "";
     this.courses = [];
     this.ms.getLevels().subscribe((res)=>{
       this.levels = res;
@@ -101,35 +101,44 @@ export class AdminTimetableComponent implements OnInit {
   getYearsByLevel(event:any){
     this.years = [];
     this.groups = [];
-    this.s_group_id = "";
+    if((this.s_group_id != "" || this.s_teacher_id != "") && this.s_classroom_id != ""){
+      this.s_group_id = "";
+      this.s_teacher_id = "";
+        this.get();
+    }else if(this.s_classroom_id == "")
+      this.data = [];
     this.courses = [];
-    this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
-      this.years = res;
-      this.groups = [];
-      this.changeDetection.detectChanges();
-    })
+    if(event.target.value && event.target.value!="")
+      this.ms.getYearsByLevel(event.target.value).subscribe((res)=>{
+        this.years = res;
+        this.groups = [];
+        this.changeDetection.detectChanges();
+      })
   }
   getGroupsByYear(event:any){
     this.s_group_id = "";
     this.courses = [];
-    this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
-      this.groups = res;
-      this.changeDetection.detectChanges();
-    })
+    if(event.target.value && event.target.value!="")
+      this.ms.getGroupsByYear(event.target.value).subscribe((res)=>{
+        this.groups = res;
+        this.changeDetection.detectChanges();
+      })
   }
   getCoursesByGroupe(event:any){
     this.courses = [];
-    this.ms.getCoursesByGroupe(event.target.value).subscribe((res)=>{
-      this.courses = res;
-      this.changeDetection.detectChanges();
-    })
+    if(event.target.value && event.target.value!="")
+      this.ms.getCoursesByGroupe(event.target.value).subscribe((res)=>{
+        this.courses = res;
+        this.changeDetection.detectChanges();
+      })
   }
   getTeachersByLevel(event:any){
     this.teachers = [];
-    this.ms.getTeachersByLevel(event.target.value).subscribe((res)=>{
-      this.teachers = res;
-      this.changeDetection.detectChanges();
-    })
+    if(event.target.value && event.target.value!="")
+      this.ms.getTeachersByLevel(event.target.value).subscribe((res)=>{
+        this.teachers = res;
+        this.changeDetection.detectChanges();
+      })
   }
 
   getClassroomName(id:string):string{
