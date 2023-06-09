@@ -12,6 +12,7 @@ import { TeacherAbsenceComponent } from './ms3/teacher-absence/teacher-absence.c
 import { AdminClassroomsComponent } from './ms3/admin-classrooms/admin-classrooms.component';
 import { AdminEventsComponent } from './ms3/admin-events/admin-events.component';
 import { StudentEventsComponent } from './ms3/student-events/student-events.component';
+import { AdminAbsenceComponent } from './ms3/admin-absence/admin-absence.component';
 
 const routes: Routes = [
   {
@@ -83,6 +84,12 @@ const routes: Routes = [
         title:'Admin events',
         path:'events',
         component:AdminEventsComponent
+      },
+      {
+        title:'Admin absences',
+        path:'absences',
+        pathMatch:'full',
+        component:AdminAbsenceComponent
       }
     ]
   },
