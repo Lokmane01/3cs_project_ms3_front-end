@@ -15,8 +15,10 @@ export class AdminAbsenceComponent implements OnInit{
   s_group_id:string = "";
   s_session_id:string = "";
   s_date:string = "";
+  s_day : number = -1;
   absence!:IAbsence;
   absences:IAbsence[] = []
+  absencesf:IAbsence[] = []
 
   levels:any = [];
   years:any = [];
@@ -35,19 +37,33 @@ export class AdminAbsenceComponent implements OnInit{
   }
   get() {
     this.absences = [];
-    if(this.s_group_id != "" || this.s_session_id != "" || this.s_date != "")
+    if(this.s_group_id != "" || this.s_session_id != "" || this.s_date != ""){
       this.absenceService.getAbsencesByGroupAndSessionAndDate(this.s_group_id,this.s_session_id,this.s_date).subscribe((data: any) => {
         this.absences = data;
+        if(this.s_day!=-1){
+          this.absencesf = this.absences.filter((item:any)=>{return item.day==this.s_day});
+        }else{
+          this.absencesf = this.absences;
+        }
         this.changeDetection.detectChanges();
       })
+    }
+    else{
+      this.absences = [];
+      this.absencesf = [];
+    }
   }
   setGroupId(event:any){
     this.s_group_id = event.target.value;
+    this.s_session_id = "";
     this.get();
     this.timetableService.getTimetableByGroup(Number.parseInt(this.s_group_id)).subscribe((res:any)=>{
       this.sessions = res;
-      this.sessionsf = res;
-      console.log(res)
+      if(this.s_day!=-1){
+        this.sessionsf = this.sessions.filter((item:any)=>{return item.day==this.s_day});
+      }else{
+        this.sessionsf = this.sessions;
+      }
     })
   }
   setSessionId(event:any){
@@ -55,12 +71,27 @@ export class AdminAbsenceComponent implements OnInit{
     this.get()
   }
   setDate(event:any){
-    this.s_date = event.target.value;
-    this.get()
+    if(this.s_day==-1 || new Date(event.target.value).getDay()==this.s_day){
+      this.s_date = event.target.value;
+      this.get()
+    }else
+      event.target.value = "";
   }
   setDay(event:any){
-    this.sessionsf = this.sessions.filter((item:any)=>{return item.day==event.target.value});
-    this.get()
+    this.s_day = event.target.value;
+    if(this.s_day!=-1 && (this.s_date!="" || this.s_session_id!="")){
+      this.s_date = "";
+      this.s_session_id = "";
+      this.get();
+    }
+    if(this.s_day!=-1){
+      this.sessionsf = this.sessions.filter((item:any)=>{return item.day==this.s_day});
+      this.absencesf = this.absences.filter((item:any)=>{return item.day==this.s_day});
+    }else{
+      this.sessionsf = this.sessions;
+      this.absencesf = this.absences;
+    }
+    this.changeDetection.detectChanges();
   }
   getYearsByLevel(event:any){
     this.years = [];

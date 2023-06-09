@@ -35,15 +35,17 @@ export class AbsenceService {
     if(group_id!=undefined && group_id!="") 
       url +='group_id='+group_id
 
-    if(url.at(url.length-1)!="?") 
+    if(session_id!=undefined && session_id!="") {
+      if(url.at(url.length-1)!="?") 
       url +='&';
-    if(session_id!=undefined && session_id!="") 
       url +='session_id='+session_id ;
+    }
 
-    if(url.at(url.length-1)!="?") 
-      url +='&';
-    if(date!=undefined && date!="") 
+    if(date!=undefined && date!="") {
+      if(url.at(url.length-1)!="?") 
+        url +='&';
       url +='date='+date;
+    }
     return this.http.get(url,{responseType:'json'});
   }
 }

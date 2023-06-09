@@ -25,8 +25,8 @@
     <div class="select">
         <div>
             <label>Day: </label>
-            <select (change)="setDay($event)">
-                <option></option>
+            <select (change)="setDay($event);date.value=''">
+                <option value="-1"></option>
                 <option *ngFor="let day of daysOfWeek;let i = index" value="{{i}}">{{day}}</option>
             </select>
         </div>
@@ -34,30 +34,33 @@
             <label>Session: </label>
             <select (change)="setSessionId($event)">
                 <option></option>
-                <option *ngFor="let session of sessionsf" value="{{session.id}}">
+                <option *ngFor="let session of sessionsf" value="{{session._id}}">
                     {{session.course_name+' ('+session.start_time+'-'+session.end_time+')'}}
                 </option>
             </select>
         </div>
         <div>
             <label>Date: </label>
-            <input type="date" (change)="setDate($event)">
+            <input type="date" #date (change)="setDate($event)">
         </div>
     </div>
     <table class="table table-bordered mt-4" style="border-collapse: collapse;">
         <thead>
             <tr>      
-                <th>Date</th>     
-                <th>Course</th>
+                <th *ngIf="s_date=='' || s_day==-1">Date</th>     
+                <th *ngIf="s_session_id==''">Course</th>
                 <th>Student</th>
                 <th>Status</th>
                 <th>Actions</th>
             </tr>
         </thead>
         <tbody class="border-top-0">
-            <tr *ngFor="let absence of absences ">
-                <td>{{getDay(absence.date)}} {{absence.date.toString().split('T')[0].split('-').reverse().join('-')}}</td>
-                <td>{{absence.course_name}}</td>
+            <tr *ngFor="let absence of absencesf ">
+                <td *ngIf="s_date=='' || s_day==-1">
+                    {{s_day==-1?getDay(absence.date):''}} 
+                    {{s_date==''?absence.date.toString().split('T')[0].split('-').reverse().join('-'):''}}
+                </td>
+                <td *ngIf="s_session_id==''">{{absence.course_name}}</td>
                 <td>{{absence.student_full_name}}</td>
                 <td>{{absence.status == 1 ? 'justified':'not justified'}}</td>
                 <td>
