@@ -35,4 +35,4 @@ import { AdminAbsenceComponent } from './admin-absence/admin-absence.component';
     StudentTimetableComponent
   ]
 })
-export class MS3 { }
+export class ms3 { }

@@ -5,6 +5,7 @@ export interface IEvent{
     image_name: string, 
     level: string, 
     years: string[],
+    yearsNames: string[],
     date: Date, 
     start_time:string,
     end_time: string
@@ -16,6 +17,7 @@ export class Event implements IEvent{
     image_name!: string
     level!: string
     years!: string[]
+    yearsNames!: string[]
     date!: Date
     start_time!:string
     end_time!: string

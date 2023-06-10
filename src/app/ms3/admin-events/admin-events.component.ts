@@ -19,15 +19,39 @@ export class AdminEventsComponent  implements OnInit{
   showModal: boolean = false;
   levels:any = [];
   yearsList:any = [];
+  yearsByLevelList:any = []
   constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef,private ms:MsService){}
   ngOnInit() {
     this.get();
     this.getLevels();
   }
+  getLevelName(id:any){
+    return this.levels.find((item:any)=>{return item.niveauId == id})?.niveauNom;
+  }
+  getYearName(id:any,list:any){
+    return list.find((item:any)=>{return item.anneeId == id})?.anneeNom;
+  }
   get(){
     this.eventService.getAll().subscribe((res:any)=>{
       this.events = res;
-      this.changeDetection.detectChanges()
+      for(let e of this.events){
+        if(this.yearsByLevelList[Number.parseInt(e.level)]){
+          e.yearsNames = [];
+          for(let y of e.years){
+            e.yearsNames.push(this.getYearName(y,this.yearsByLevelList[Number.parseInt(e.level)]));
+          }
+          this.changeDetection.detectChanges()
+        }else{
+          this.ms.getYearsByLevel(e.level).subscribe((res:any)=>{
+            this.yearsByLevelList[Number.parseInt(e.level)] = res;
+            e.yearsNames = [];
+            for(let y of e.years){
+              e.yearsNames.push(this.getYearName(y,this.yearsByLevelList[Number.parseInt(e.level)]));
+            }
+            this.changeDetection.detectChanges()
+          })
+        }
+      }
     })
   }
   delete(id:string|undefined){
