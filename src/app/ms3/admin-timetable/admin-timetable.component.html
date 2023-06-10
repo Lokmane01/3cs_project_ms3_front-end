@@ -30,7 +30,7 @@
             <label>Enseignant: </label>
             <select (change)="setTeacherId($event)">
                 <option></option>
-                <option *ngFor="let teacher of teachers" value="{{teacher.id}}">{{teacher.name}}</option>
+                <option *ngFor="let teacher of teachers" value="{{teacher.id}}">{{teacher.prenom+' '+teacher.nom}}</option>
             </select>
         </div>
         <div>
@@ -152,7 +152,7 @@
                     <label>Enseignant</label>
                     <select name="teacher_id"  #teacher_id="ngModel" ngModel required>
                         <option value=""></option>
-                        <option *ngFor="let teacher of teachers" value="{{teacher.id}}">{{teacher.name}}</option>
+                        <option *ngFor="let teacher of teachers" value="{{teacher.id}}">{{teacher.prenom+' '+teacher.nom}}</option>
                     </select>
                     <span class="errors" *ngIf="teacher_id.touched">
                         <small class="text-danger" *ngIf="teacher_id.errors?.['required']">Ce champ est obligatoire</small> 

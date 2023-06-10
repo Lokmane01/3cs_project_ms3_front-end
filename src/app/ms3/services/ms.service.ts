@@ -21,9 +21,9 @@ export class MsService {
     return this.http.get('http://localhost:1111/ms2/groupe/'+id+'/cours',{responseType:'json'});
   }
   getStudentsByGroupe(id:string){
-    return this.http.get('http://localhost:1111/ms2/groupe/'+id+'/students',{responseType:'json'});
+    return this.http.get('http://localhost:9040/api/etudiants/etudiant/groupe/'+id,{responseType:'json'});
   }
   getTeachersByLevel(id:string){
-    return this.http.get('http://localhost:1111/ms2/niveau/'+id+'/teachers',{responseType:'json'});
+    return this.http.get('http://localhost:9040/api/etudiants/enseignant/niveau/'+id,{responseType:'json'});
   }
 }

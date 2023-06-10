@@ -99,6 +99,8 @@ export class AdminTimetableComponent implements OnInit {
     })
   }
   getYearsByLevel(event:any){
+    this.s_group_id = "";
+    this.s_teacher_id = "";
     this.years = [];
     this.groups = [];
     if((this.s_group_id != "" || this.s_teacher_id != "") && this.s_classroom_id != ""){
