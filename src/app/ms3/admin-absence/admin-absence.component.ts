@@ -11,7 +11,9 @@ import { TimetableService } from '../services/timetable.service';
   styleUrls: ['./admin-absence.component.css']
 })
 export class AdminAbsenceComponent implements OnInit{
-  daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  minDate!:string;
+  maxDate!:string;
+  daysOfWeek: String[] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   s_group_id:string = "";
   s_session_id:string = "";
   s_date:string = "";
@@ -28,7 +30,13 @@ export class AdminAbsenceComponent implements OnInit{
 
   @ViewChild('absenceForm') absenceForm!: NgForm;
   showModal: boolean = false;
-  constructor(private timetableService:TimetableService,private ms:MsService,private absenceService:AbsenceService, private changeDetection: ChangeDetectorRef){}
+  constructor(private timetableService:TimetableService,private ms:MsService,private absenceService:AbsenceService, private changeDetection: ChangeDetectorRef){
+    ms.getAcademicYears().subscribe((res:any)=>{
+      let dates = ms.getLastAcademicYear(res);
+      this.minDate = dates.min;
+      this.maxDate = dates.max;
+    })
+  }
   ngOnInit(): void {
     this.ms.getLevels().subscribe((res)=>{
       this.levels = res;

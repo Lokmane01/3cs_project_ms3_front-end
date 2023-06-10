@@ -8,7 +8,7 @@ import { MsService } from '../services/ms.service';
   styleUrls: ['./student-timetable.component.css']
 })
 export class StudentTimetableComponent implements OnInit{
-  daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  daysOfWeek: String[] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];

@@ -41,7 +41,7 @@
         </div>
         <div>
             <label>Date: </label>
-            <input type="date" #date (change)="setDate($event)">
+            <input type="date" #date (change)="setDate($event)" min="{{minDate}}" max="{{maxDate}}">
         </div>
     </div>
     <table class="ms3-table table table-bordered mt-4" style="border-collapse: collapse;">

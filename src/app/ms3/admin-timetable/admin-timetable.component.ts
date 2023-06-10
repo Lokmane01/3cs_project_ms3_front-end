@@ -12,7 +12,7 @@ import { MsService } from '../services/ms.service';
   styleUrls: ['./admin-timetable.component.css']
 })
 export class AdminTimetableComponent implements OnInit {
-  daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  daysOfWeek: String[] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];

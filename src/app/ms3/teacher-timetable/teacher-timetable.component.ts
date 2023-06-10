@@ -12,7 +12,9 @@ import { MsService } from '../services/ms.service';
   styleUrls: ['./teacher-timetable.component.css']
 })
 export class TeacherTimetableComponent {
-  daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  minDate!:string;
+  maxDate!:string;
+  daysOfWeek: String[] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];
@@ -32,7 +34,13 @@ export class TeacherTimetableComponent {
   constructor(private timetableService:TimetableService, 
     private absenceService:AbsenceService,
     private ms:MsService, 
-    private changeDetection: ChangeDetectorRef){}
+    private changeDetection: ChangeDetectorRef){
+      ms.getAcademicYears().subscribe((res:any)=>{
+        let dates = ms.getLastAcademicYear(res);
+        this.minDate = dates.min;
+        this.maxDate = dates.max;
+      })
+    }
   ngOnInit() {
     this.get(this.id);
   }

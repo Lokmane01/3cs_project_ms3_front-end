@@ -10,6 +10,8 @@ import { MsService } from '../services/ms.service';
   styleUrls: ['./admin-events.component.css']
 })
 export class AdminEventsComponent  implements OnInit{
+  minDate!:string;
+  maxDate!:string;
   event_id!:string;
   events:IEvent[] = []
   ModalAdd:boolean = false
@@ -20,7 +22,13 @@ export class AdminEventsComponent  implements OnInit{
   levels:any = [];
   yearsList:any = [];
   yearsByLevelList:any = []
-  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef,private ms:MsService){}
+  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef,private ms:MsService){
+    ms.getAcademicYears().subscribe((res:any)=>{
+      let dates = ms.getLastAcademicYear(res);
+      this.minDate = dates.min;
+      this.maxDate = dates.max;
+    })
+  }
   ngOnInit() {
     this.get();
     this.getLevels();

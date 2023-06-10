@@ -9,7 +9,7 @@ import { IAbsence } from '../models/absence.model';
   styleUrls: ['./teacher-absence.component.css']
 })
 export class TeacherAbsenceComponent implements OnInit{
-  daysOfWeek: String[] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  daysOfWeek: String[] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   id:string = "1";
   absence!:IAbsence;
   absences:IAbsence[] = []
