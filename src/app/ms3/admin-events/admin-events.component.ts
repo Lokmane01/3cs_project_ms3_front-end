@@ -76,6 +76,11 @@ export class AdminEventsComponent  implements OnInit{
     this.event_id = event._id ? event._id : "";
     this.eventForm.controls['title'].setValue(event.title)
     this.eventForm.controls['description'].setValue(event.description)
+    this.eventForm.controls['level'].setValue(event.level)
+    this.ms.getYearsByLevel(event.level).subscribe((res)=>{
+      this.yearsList = res;
+      this.changeDetection.detectChanges();
+    })
     this.eventForm.controls['years'].setValue(event.years)
     this.eventForm.controls['date'].setValue(event.date.toString().split('T')[0])
     this.eventForm.controls['timeStartH'].setValue(event.start_time.split(':')[0])
@@ -89,10 +94,12 @@ export class AdminEventsComponent  implements OnInit{
     event.title = this.eventForm.controls['title'].value;
     event.description = this.eventForm.controls['description'].value;
     event.image_name = "img";
+    event.level = this.eventForm.controls['level'].value;
     event.years = this.eventForm.controls['years'].value;
     event.date = this.eventForm.controls['date'].value;
     event.start_time = this.eventForm.controls['timeStartH'].value + ':' + this.eventForm.controls['timeStartM'].value;
     event.end_time = this.eventForm.controls['timeEndH'].value + ':' + this.eventForm.controls['timeEndM'].value;
+    console.log(event)
     return event
   }
 }

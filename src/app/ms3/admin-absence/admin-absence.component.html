@@ -1,21 +1,21 @@
 <div class="border p-3">
     <div class="select">
         <div>
-            <label>Level: </label>
+            <label>Niveau: </label>
             <select (change)="getYearsByLevel($event)">
                 <option value="-1"></option>
                 <option *ngFor="let level of levels" value="{{level.id}}">{{level.name}}</option>
             </select>
         </div>
         <div>
-            <label>Year: </label>
+            <label>Annee: </label>
             <select (change)="getGroupsByYear($event)">
                 <option value="-1"></option>
                 <option *ngFor="let year of years" value="{{year.id}}">{{year.name}}</option>
             </select>
         </div>
         <div>
-            <label>Group: </label>
+            <label>Groupe: </label>
             <select (change)="setGroupId($event)">
                 <option></option>
                 <option *ngFor="let group of groups" value="{{group.id}}">{{group.name}}</option>
@@ -24,14 +24,14 @@
     </div>
     <div class="select">
         <div>
-            <label>Day: </label>
+            <label>Jour: </label>
             <select (change)="setDay($event);date.value=''">
                 <option value="-1"></option>
                 <option *ngFor="let day of daysOfWeek;let i = index" value="{{i}}">{{day}}</option>
             </select>
         </div>
         <div>
-            <label>Session: </label>
+            <label>Seance: </label>
             <select (change)="setSessionId($event)">
                 <option></option>
                 <option *ngFor="let session of sessionsf" value="{{session._id}}">
@@ -48,8 +48,8 @@
         <thead>
             <tr>      
                 <th *ngIf="s_date=='' || s_day==-1">Date</th>     
-                <th *ngIf="s_session_id==''">Course</th>
-                <th>Student</th>
+                <th *ngIf="s_session_id==''">Cours</th>
+                <th>Etudiant</th>
                 <th>Status</th>
                 <th>Actions</th>
             </tr>
@@ -64,8 +64,8 @@
                 <td>{{absence.student_full_name}}</td>
                 <td>{{absence.status == 1 ? 'justified':'not justified'}}</td>
                 <td>
-                    <span class="badge badge-primary" (click)="showEditModal(absence)">Edit</span>
-                    <span class="badge badge-danger ml-2" (click)="delete(absence._id)">delete</span>
+                    <span class="badge badge-primary" (click)="showEditModal(absence)">modifier</span>
+                    <span class="badge badge-danger ml-2" (click)="delete(absence._id)">supprimer</span>
                 </td>
             </tr>
         </tbody>
@@ -79,7 +79,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLongTitle">Edit absence status</h5>
+                <h5 class="modal-title" id="exampleModalLongTitle">Modifier le status d'absence</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="hide()">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -97,7 +97,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="hide()">Close</button>
-                <button type="button" class="btn btn-primary" [disabled]="absenceForm.invalid" (click)="save()">Save</button>
+                <button type="button" class="btn btn-primary" [disabled]="absenceForm.invalid" (click)="save()">Sauvegarder</button>
             </div>
         </div>
     </div>

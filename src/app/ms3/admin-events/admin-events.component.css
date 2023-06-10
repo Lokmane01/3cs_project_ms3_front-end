@@ -24,3 +24,11 @@ td span{
     display: inline-block;
     width: 48px;
 }
+/*errors*/
+form .errors{
+    display: block;
+    margin-left: 33%;
+}
+form .errors small{
+    display: block;
+}
