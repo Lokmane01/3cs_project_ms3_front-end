@@ -4,21 +4,21 @@
             <label>Niveau: </label>
             <select (change)="getYearsByLevel($event)">
                 <option value="-1"></option>
-                <option *ngFor="let level of levels" value="{{level.id}}">{{level.name}}</option>
+                <option *ngFor="let level of levels" value="{{level.niveauId}}">{{level.niveauNom}}</option>
             </select>
         </div>
         <div>
             <label>Annee: </label>
             <select (change)="getGroupsByYear($event)">
                 <option value="-1"></option>
-                <option *ngFor="let year of years" value="{{year.id}}">{{year.name}}</option>
+                <option *ngFor="let year of years" value="{{year.anneeId}}">{{year.anneeNom}}</option>
             </select>
         </div>
         <div>
             <label>Groupe: </label>
             <select (change)="setGroupId($event)">
                 <option></option>
-                <option *ngFor="let group of groups" value="{{group.id}}">{{group.name}}</option>
+                <option *ngFor="let group of groups" value="{{group.groupeId}}">{{group.nomGroupe}}</option>
             </select>
         </div>
     </div>

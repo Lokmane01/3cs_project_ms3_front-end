@@ -3,22 +3,22 @@
         <div>
             <label>Niveau: </label>
             <select (change)="getYearsByLevel($event);getTeachersByLevel($event)">
-                <option value="-1"></option>
-                <option *ngFor="let level of levels" value="{{level.id}}">{{level.name}}</option>
+                <option></option>
+                <option *ngFor="let level of levels" value="{{level.niveauId}}">{{level.niveauNom}}</option>
             </select>
         </div>
         <div>
             <label>Annee: </label>
-            <select (change)="getGroupsByYear($event)">
-                <option value="-1"></option>
-                <option *ngFor="let year of years" value="{{year.id}}">{{year.name}}</option>
+            <select (change)="getGroupsByYear($event);getCoursesByAnnee($event)">
+                <option></option>
+                <option *ngFor="let year of years" value="{{year.anneeId}}">{{year.anneeNom}}</option>
             </select>
         </div>
         <div>
             <label>Groupe: </label>
-            <select (change)="setGroupId($event);getCoursesByGroupe($event)">
+            <select (change)="setGroupId($event)">
                 <option></option>
-                <option *ngFor="let group of groups" value="{{group.id}}">{{group.name}}</option>
+                <option *ngFor="let group of groups" value="{{group.groupeId}}">{{group.nomGroupe}}</option>
             </select>
         </div>
         <div>
@@ -90,7 +90,7 @@
                     <label>Cours</label>
                     <select name="course_id"  #course_id="ngModel" ngModel required>
                         <option value=""></option>
-                        <option *ngFor="let course of courses" value="{{course.id}}">{{course.name}}</option>
+                        <option *ngFor="let course of courses" value="{{course.coursId}}">{{course.coursNom}}</option>
                     </select>
                     <span class="errors" *ngIf="course_id.touched">
                         <small class="text-danger" *ngIf="course_id.errors?.['required']">Ce champ est obligatoire</small> 

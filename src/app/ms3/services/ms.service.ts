@@ -9,16 +9,16 @@ export class MsService {
   constructor(private http:HttpClient) { }  
   
   getLevels(){
-    return this.http.get('http://localhost:1111/ms2/niveaux',{responseType:'json'});
+    return this.http.get('http://localhost:8080/niveaux',{responseType:'json'});
   }  
   getYearsByLevel(id:string){
-    return this.http.get('http://localhost:1111/ms2/niveau/'+id+'/annees',{responseType:'json'});
+    return this.http.get('http://localhost:8080/niveaux/'+id+'/annees',{responseType:'json'});
   }
   getGroupsByYear(id:string){
-    return this.http.get('http://localhost:1111/ms2/annee/'+id+'/groupes',{responseType:'json'});
+    return this.http.get('http://localhost:8080/annees/'+id+'/groupes',{responseType:'json'});
   }
-  getCoursesByGroupe(id:string){
-    return this.http.get('http://localhost:1111/ms2/groupe/'+id+'/cours',{responseType:'json'});
+  getCoursesByAnnee(id:string){
+    return this.http.get('http://localhost:8080/annees/'+id+'/cours',{responseType:'json'});
   }
   getStudentsByGroupe(id:string){
     return this.http.get('http://localhost:9040/api/etudiants/etudiant/groupe/'+id,{responseType:'json'});

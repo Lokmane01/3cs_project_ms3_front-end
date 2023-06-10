@@ -19,7 +19,7 @@ export class TeacherTimetableComponent {
   day!:number;
   session_id!:string;
   AbsencesBySession:ISession[] = []
-  id:number = 10;
+  id:number = 1;
   students:any = []
   studentsf:any = []
   
@@ -65,6 +65,7 @@ export class TeacherTimetableComponent {
     this.session_id = "";
     this.absenceForm.reset()
     this.students = []
+    this.studentsf = []
   }
   selectDate(){
     let date = new Date(this.absenceForm.controls['date'].value);
@@ -88,7 +89,8 @@ export class TeacherTimetableComponent {
       let absence = new Absence();
       absence.session_id = this.session_id
       absence.student_id = this.absenceForm.controls['students_id'].value[i]
-      absence.student_full_name = this.students.find((item:any)=>{return item.id == absence.student_id}).name;
+      let s = this.students.find((item:any)=>{return item.id == absence.student_id});
+      absence.student_full_name = s.prenom+' '+s.nom;
       absence.date = this.absenceForm.controls['date'].value
       absence.status = 0
       absences.push(absence)

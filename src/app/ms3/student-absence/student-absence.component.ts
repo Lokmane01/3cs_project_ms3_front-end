@@ -8,7 +8,7 @@ import { AbsenceService } from '../services/absence.service';
   styleUrls: ['./student-absence.component.css']
 })
 export class StudentAbsenceComponent implements OnInit{
-  id:string = "1";
+  id:string = "4";
   absences:IAbsence[] = []
 
   constructor(private absenceService:AbsenceService, private changeDetection: ChangeDetectorRef){}
