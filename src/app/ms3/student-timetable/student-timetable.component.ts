@@ -1,5 +1,6 @@
 import { Component,OnInit } from '@angular/core';
 import { TimetableService } from '../services/timetable.service';
+import { MsService } from '../services/ms.service';
 
 @Component({
   selector: 'app-student-timetable',
@@ -11,10 +12,13 @@ export class StudentTimetableComponent implements OnInit{
   data: any[] = [];
   times: any[] = [];
   days: number[] = [];
-  id:number = 2;
-  constructor(private timetableService:TimetableService){}
+  id:number = 4;
+  constructor(private timetableService:TimetableService,private msService:MsService){
+    this.msService.getStudent(this.id.toString()).subscribe((res:any)=>{
+      this.get(res.idgroupe);
+    })
+  }
   ngOnInit() {
-    this.get(this.id);
   }
   get(id: number) {
     this.data = [];

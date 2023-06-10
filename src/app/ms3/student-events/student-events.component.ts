@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { IEvent } from '../models/event.model';
 import { EventService } from '../services/event.service';
+import { MsService } from '../services/ms.service';
 
 @Component({
   selector: 'app-student-events',
@@ -8,14 +9,18 @@ import { EventService } from '../services/event.service';
   styleUrls: ['./student-events.component.css']
 })
 export class StudentEventsComponent implements OnInit{
-  events:IEvent[] = []
-  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef){}
+  events:IEvent[] = [];
+  id:number = 4;
+  constructor(private eventService:EventService, private changeDetection: ChangeDetectorRef,private msService:MsService){
+    this.msService.getStudent(this.id.toString()).subscribe((res:any)=>{
+      this.get(res.idannee);
+    })
+  }
 
   ngOnInit() {
-    this.get();
   }
-  get(){
-    this.eventService.getAll().subscribe((res:any)=>{
+  get(id:string){
+    this.eventService.getEventsByAnnee(id).subscribe((res:any)=>{
       this.events = res;
       this.changeDetection.detectChanges()
     })

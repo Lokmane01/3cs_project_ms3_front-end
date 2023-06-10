@@ -26,4 +26,7 @@ export class MsService {
   getTeachersByLevel(id:string){
     return this.http.get('http://localhost:9040/api/etudiants/enseignant/niveau/'+id,{responseType:'json'});
   }
+  getStudent(id:string){
+    return this.http.get('http://localhost:9040/api/etudiants/'+id,{responseType:'json'});
+  }
 }

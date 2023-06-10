@@ -11,6 +11,9 @@ export class EventService {
   getAll(){
     return this.http.get('http://localhost:3000/event',{responseType:'json'});
   }
+  getEventsByAnnee(id:string){
+    return this.http.get('http://localhost:3000/event/byYear/'+id,{responseType:'json'});
+  }
   add(event:IEvent,image:File){
     const formData: FormData = new FormData();
     formData.append('image', image);
