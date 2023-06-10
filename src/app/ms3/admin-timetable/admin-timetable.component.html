@@ -128,6 +128,10 @@
                     <input type="text" class="form-control" placeholder="12" name="timeEndH"  #timeEndtH="ngModel" ngModel required pattern="2[0-3]|[0-1][\d]" [maxLength]="2">
                     <span class="px-2">:</span>
                     <input type="text" class="form-control" placeholder="00"  name="timeEndM" #timeEndtM="ngModel" ngModel required pattern="[0-5][\d]" [maxLength]="2">
+                    <span *ngIf="timeEndtH.touched || timeEndtM.touched">
+                        <small class="text-danger" *ngIf="timeEndtH.errors?.['required']||timeEndtM.errors?.['required']">End time is required</small> 
+                        <small class="text-danger" *ngIf="timeStartH.value>timeEndtH.value || (timeStartH.value==timeEndtH.value && timeStartM.value>=timeEndtM.value)">end>start</small> 
+                    </span>
                 </div>
                 <div class="form-group">
                     <label>Teacher</label>
@@ -140,7 +144,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-dismiss="modal" (click)="hide()">Close</button>
-          <button type="button" class="btn btn-primary" [disabled]="sessionForm.invalid" (click)="ModalAdd? save():edit()">{{ModalAdd?'Add':'Save'}} </button>
+          <button type="button" class="btn btn-primary" [disabled]="sessionForm.invalid || timeStartH.value>timeEndtH.value || (timeStartH.value==timeEndtH.value && timeStartM.value>=timeEndtM.value)" (click)="ModalAdd? save():edit()">{{ModalAdd?'Add':'Save'}} </button>
         </div>
       </div>
     </div>

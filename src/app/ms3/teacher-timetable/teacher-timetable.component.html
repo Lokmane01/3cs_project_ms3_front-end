@@ -46,7 +46,7 @@
                     <div class="form-group">
                         <label style="vertical-align: top;">Student</label>
                         <select name="students_id" #student_id="ngModel" ngModel required multiple>
-                            <ng-container *ngFor="let student of students">
+                            <ng-container *ngFor="let student of studentsf">
                                 <option value="{{student.id}}">{{student.name}}</option>
                             </ng-container>
                         </select>

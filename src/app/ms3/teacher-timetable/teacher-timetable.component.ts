@@ -21,6 +21,7 @@ export class TeacherTimetableComponent {
   AbsencesBySession:ISession[] = []
   id:number = 10;
   students:any = []
+  studentsf:any = []
   
 
   @ViewChild('absenceForm') absenceForm!: NgForm;
@@ -74,7 +75,7 @@ export class TeacherTimetableComponent {
         for(let student of this.students)
           if(!this.isAbsent(student.id))
             newList.push(student);
-        this.students = newList;
+        this.studentsf = newList;
         this.changeDetection.detectChanges()
       });
     }else{
