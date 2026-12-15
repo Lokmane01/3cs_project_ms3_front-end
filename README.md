@@ -10,4 +10,4 @@ Standalone **Angular** frontend module (`src/app/ms3`) for the **Scheduling, Eve
 
 ## 🛠️ Tech Stack
 
-* Angular, TypeScript, HTML5, CSS3, RxJS
+* Angular, TypeScript, HTML5, CSS3
